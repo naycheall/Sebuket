@@ -2,13 +2,13 @@
 
 > Sebuket (Satu Buket, Satu Cerita) adalah toko buket bunga online: bunga fresh, bunga artificial, buket uang, dan buket snack. Website berupa katalog dan simulasi pemesanan (belum ada transaksi sungguhan).
 
-Website ini adalah single-page app dengan navigasi berbasis hash (#/), sehingga seluruh konten berada di satu URL utama: https://sebuket.vercel.app/
+Website ini adalah single-page app dengan navigasi berbasis hash (#/), sehingga seluruh konten berada di satu URL utama: https://sebuket.netlify.app/
 
 ## Halaman utama
-- [Home](https://sebuket.vercel.app/#/home): Pengantar toko, pilihan kategori, langkah pemesanan, review pelanggan
-- [Katalog](https://sebuket.vercel.app/#/katalog): Semua produk dengan pencarian, filter, dan urutan
-- [FAQ](https://sebuket.vercel.app/#/faq): Pertanyaan umum soal pemesanan, pembayaran, pengiriman, estimasi, voucher
-- [Cek Pesanan](https://sebuket.vercel.app/#/pesanan): Riwayat pesanan (disimpan di browser pelanggan)
+- [Home](https://sebuket.netlify.app/#/home): Pengantar toko, pilihan kategori, langkah pemesanan, review pelanggan
+- [Katalog](https://sebuket.netlify.app/#/katalog): Semua produk dengan pencarian, filter, dan urutan
+- [FAQ](https://sebuket.netlify.app/#/faq): Pertanyaan umum soal pemesanan, pembayaran, pengiriman, estimasi, voucher
+- [Cek Pesanan](https://sebuket.netlify.app/#/pesanan): Riwayat pesanan (disimpan di browser pelanggan)
 
 ## Kategori dan produk (harga dalam Rupiah, per ukuran)
 ### Fresh Flowers (bunga segar, dirangkai di hari yang sama)
@@ -42,4 +42,4 @@ Website ini adalah single-page app dengan navigasi berbasis hash (#/), sehingga 
 - Lokasi: https://maps.app.goo.gl/iNXADcZZ51TuUvRU9
 
 ## Optional
-- [Sitemap](https://sebuket.vercel.app/sitemap.xml)
+- [Sitemap](https://sebuket.netlify.app/sitemap.xml)

@@ -369,3 +369,13 @@ dl{margin:.4rem 0}dt{color:#7a6a6e}dd{margin:0;overflow-wrap:anywhere}
 .szctl button{width:44px;height:44px;border-radius:50%;border:2px solid var(--pink);background:#fff;font-size:1.2rem;cursor:pointer;flex:none}
 .szctl button:disabled,.szctl input:disabled{opacity:.4;cursor:not-allowed}
 .szctl b{min-width:3.5ch;text-align:right}
+
+/* ===== SEO: judul halaman (h1) bergaya sama seperti judul bagian ===== */
+.pg-h{text-transform:uppercase;letter-spacing:.08em;font-size:1.2rem;color:var(--ink);margin-bottom:1rem;line-height:1.3}
+a.card{display:block;text-decoration:none;color:inherit}
+.about{max-width:760px}.about p{margin-bottom:.7rem;text-align:justify;hyphens:auto}
+.crumbs{font-size:.85rem;color:#7a6a6e;margin:.2rem 0 .6rem}.crumbs a{color:var(--rasp);text-decoration:none}
+.crumbs ol{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:.3rem}.crumbs li+li::before{content:"›";margin-right:.3rem}
+/* konten statis untuk mesin pencari & AI (diganti tampilan interaktif saat JavaScript berjalan) */
+.seo-static .grid a{text-decoration:none}
+.seo-static table{border-collapse:collapse;margin:.6rem 0}.seo-static td,.seo-static th{border:1px solid var(--pink);padding:.3rem .7rem;text-align:left}

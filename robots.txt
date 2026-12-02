@@ -15,4 +15,4 @@ Allow: /
 User-agent: Google-Extended
 Allow: /
 
-Sitemap: https://sebuket.vercel.app/sitemap.xml
+Sitemap: https://sebuket.netlify.app/sitemap.xml

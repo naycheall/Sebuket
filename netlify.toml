@@ -1,3 +1,28 @@
+# Pengaturan hosting Netlify untuk https://sebuket.netlify.app
+[build]
+  publish = "."
+
+# Alamat lama / tidak kanonik -> alamat kanonik
+[[redirects]]
+  from = "/home"
+  to = "/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/home/"
+  to = "/"
+  status = 301
+  force = true
+
+# SEMENTARA (Batch 1-2): semua alamat seperti /produk/f1/ dilayani oleh index.html,
+# lalu script.js menampilkan halaman yang sesuai. Dihapus di Batch 3 setelah
+# halaman statis tersedia.
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
+
 [[headers]]
   for = "/*"
   [headers.values]
@@ -5,7 +30,7 @@
     X-Content-Type-Options = "nosniff"
     X-Frame-Options = "SAMEORIGIN"
     Referrer-Policy = "strict-origin-when-cross-origin"
-    Permissions-Policy = "camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
     Cross-Origin-Opener-Policy = "same-origin"
     Content-Security-Policy = """
       default-src 'self';
@@ -15,6 +40,7 @@
       img-src 'self' data: blob: https:;
       media-src 'self' data: blob: https:;
       connect-src 'self';
+      manifest-src 'self';
       frame-src 'self';
       object-src 'none';
       base-uri 'self';
@@ -22,3 +48,45 @@
       frame-ancestors 'self';
       upgrade-insecure-requests
     """
+
+[[headers]]
+  for = "/keranjang/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, follow"
+[[headers]]
+  for = "/checkout/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, follow"
+[[headers]]
+  for = "/pesanan/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, follow"
+[[headers]]
+  for = "/berhasil/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, follow"
+
+[[headers]]
+  for = "/*.txt"
+  [headers.values]
+    Content-Type = "text/plain; charset=utf-8"
+
+[[headers]]
+  for = "/tools/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+
+[[headers]]
+  for = "/sitemap.xml"
+  [headers.values]
+    Cache-Control = "public, max-age=3600"
+
+[[headers]]
+  for = "/foto/*"
+  [headers.values]
+    Cache-Control = "public, max-age=604800, stale-while-revalidate=86400"
+
+[[headers]]
+  for = "/video/*"
+  [headers.values]
+    Cache-Control = "public, max-age=604800, stale-while-revalidate=86400"

@@ -196,11 +196,11 @@ const eligible = (i, p) => i.checked && stockOf(p, i.size) > 0 && i.qty <= stock
 const app = $('#app');
 const catName = id => (catOf(id) || { name: id }).name;
 function productCard(p, home) {
-  return `<article class="card reveal" data-id="${p.id}" tabindex="0" aria-label="${esc(p.name)}">
+  return `<a class="card reveal" href="/produk/${p.id}/" data-id="${p.id}">
     <div class="ph"><img loading="lazy" src="${p.photos[0]}" alt="${esc(p.name)}">
     ${!home && soldOut(p) ? '<span class="tag">Sold Out</span>' : ''}</div>
     <div class="cb"><small>${esc(catName(p.cat))}</small><h3>${esc(p.name)}</h3><p class="pr">Mulai ${rp(minPrice(p))}</p>
-    ${home ? '' : '<button class="btn sm" type="button">Lihat Detail</button>'}</div></article>`;
+    ${home ? '' : '<span class="btn sm">Lihat Detail</span>'}</div></a>`;
 }
 /* Home */
 function pageHome() {
@@ -219,12 +219,12 @@ function pageHome() {
   return `<div class="wrap page">
   <section class="hero"><video class="hero-video" src="video/hero.mp4" poster="video/hero-poster.jpeg" autoplay muted loop playsinline preload="auto"></video><div class="hero-in"><span class="script">${CONFIG.tagline}</span><h1>Buket cantik untuk setiap cerita</h1>
   <p>Kami percaya setiap buket memiliki cerita tersendiri. Sebuket merangkai bunga segar, artifisial, uang, snack, hingga custom untuk menemani wisuda, ulang tahun, dan momen spesialmu. Pilih warna, ukuran, dan budget-mu sendiri dengan mudah langsung melalui website kami.</p></div></section>
-  <section><h2>Pilih Kategori</h2><div class="tiles">${CATEGORIES.map(c => `<a class="tile reveal" href="#/katalog/${c.id}"><span class="tile-ic"><img ${catImg(c)} alt=""></span><span>${c.name}</span></a>`).join('')}</div></section>
-  <section><div class="sec-head"><h2>Pilihan Buket</h2><a href="#/katalog">Lihat Semua</a></div><div class="grid">${grid}</div></section>
+  <section><h2>Pilih Kategori</h2><div class="tiles">${CATEGORIES.map(c => `<a class="tile reveal" href="/katalog/${c.id}/"><span class="tile-ic"><img ${catImg(c)} alt=""></span><span>${c.name}</span></a>`).join('')}</div></section>
+  <section><div class="sec-head"><h2>Pilihan Buket</h2><a href="/katalog/">Lihat Semua</a></div><div class="grid">${grid}</div></section>
   <section><div class="sec-head"><h2>Momen yang Berarti</h2>${igReady() ? `<a href="${igUrl()}" target="_blank" rel="noopener">Lihat Lebih Banyak</a>` : ''}</div>
   <div class="revs">${REVIEWS.map(r => `<figure class="rev reveal"><div class="ph"><img loading="lazy" src="${r.foto}" data-fb="${art('#FFB5BD', '#8D9A2E', 2)}" alt="Foto review ${esc(r.nama)}"></div><figcaption><p>${esc(r.teks)}</p><small>${esc(r.nama)}</small></figcaption></figure>`).join('')}</div></section>
   <section><h2>Cara Pemesanan</h2><div class="steps">${STEPS.map((s, i) => `<div class="step reveal"><b>${i + 1}</b>${s}</div>`).join('')}</div></section>
-  <section><h2>Pertanyaan Populer</h2><div class="steps">${faqPrev}</div><br><a class="btn alt" href="#/faq">Lihat FAQ</a></section></div>
+  <section><h2>Pertanyaan Populer</h2><div class="steps">${faqPrev}</div><br><a class="btn alt" href="/faq/">Lihat FAQ</a></section></div>
   <footer><div class="in"><div><span class="logo">Sebuket</span><p>${CONFIG.tagline}</p></div>
   <div><strong>Alamat</strong><br>${filled(CONFIG.address) ? `<a href="${CONFIG.maps}" target="_blank" rel="noopener">${esc(CONFIG.address)}</a>` : link(!!CONFIG.maps, CONFIG.maps, esc(CONFIG.address))}
   <br><strong>Jam operasional</strong><br>${esc(CONFIG.hours)}</div>
@@ -233,10 +233,10 @@ function pageHome() {
 }
 /* Katalog utama */
 function pageCatalog() {
-  return `<div class="wrap page"><h2>Katalog</h2><p>Pilih kategori buket favoritmu.</p><br><div class="cats">` +
+  return `<div class="wrap page"><h1 class="pg-h">Katalog Buket Sebuket</h1><p>Pilih kategori buket favoritmu.</p><br><div class="cats">` +
     CATEGORIES.map(c => {
       const n = PRODUCTS.filter(p => p.cat === c.id).length;
-      return `<a class="card reveal" href="#/katalog/${c.id}" style="text-decoration:none"><div class="ph cat-ph"><img ${catImg(c)} alt="${c.name}"></div>
+      return `<a class="card reveal" href="/katalog/${c.id}/" style="text-decoration:none"><div class="ph cat-ph"><img ${catImg(c)} alt="${c.name}"></div>
       <div class="cb"><h3>${c.name}</h3><p>${c.desc}</p><p class="pr">${n} produk →</p></div></a>`;
     }).join('') + '</div></div>';
 }
@@ -244,7 +244,7 @@ function pageCatalog() {
 const BUDGETS = { low: [0, 49999], mid: [50000, 100000], high: [100001, Infinity] };
 function pageCategory(catId) {
   const cat = catOf(catId);
-  if (!cat) return `<div class="wrap page empty"><h2>Kategori tidak ditemukan</h2><a class="btn" href="#/katalog">Ke Katalog</a></div>`;
+  if (!cat) return `<div class="wrap page empty"><h2>Kategori tidak ditemukan</h2><a class="btn" href="/katalog/">Ke Katalog</a></div>`;
   const key = 'sebuket_f_' + catId;
   const st = Object.assign({ q: '', budget: '', colors: [], sort: 'new', open: false }, jget(sessionStorage, key, {}));
   const all = PRODUCTS.filter(p => p.cat === catId);
@@ -280,7 +280,7 @@ function pageCategory(catId) {
     $('#sort').onchange = e => { st.sort = e.target.value; draw(); };
     draw();
   });
-  return `<div class="wrap page"><h2>${cat.name}</h2><p>${cat.desc}</p>
+  return `<div class="wrap page"><h1 class="pg-h">${esc(cat.seoName || cat.name)}</h1><p>${cat.desc}</p>
   <div class="bar"><form id="sform"><input type="search" id="q" placeholder="Cari buket..." value="${esc(st.q)}" aria-label="Cari"><button class="btn" type="submit">Cari</button></form>
   <button class="btn alt" id="fbtn" type="button">Filter</button>
   <select id="sort" aria-label="Urutkan">${[['new', 'Terbaru'], ['low', 'Harga terendah'], ['high', 'Harga tertinggi'], ['pop', 'Terpopuler']].map(o => `<option value="${o[0]}" ${st.sort === o[0] ? 'selected' : ''}>${o[1]}</option>`).join('')}</select>
@@ -290,12 +290,12 @@ function pageCategory(catId) {
   <fieldset><legend>Warna</legend>${colors.map(c => `<label><input type="checkbox" name="col" value="${c}" ${st.colors.includes(c) ? 'checked' : ''}> ${c}</label>`).join('')}</fieldset>
   <button class="btn" id="apply" type="button">Terapkan</button> <button class="btn alt" id="reset" type="button">Reset</button></div>
   <div class="grid" id="list"></div>
-  <p style="margin-top:1.2rem">Kategori lain: ${CATEGORIES.filter(c => c.id !== catId).map(c => `<a href="#/katalog/${c.id}" style="color:var(--rasp);font-weight:700">${c.name}</a>`).join(' · ')}</p></div>`;
+  <p style="margin-top:1.2rem">Kategori lain: ${CATEGORIES.filter(c => c.id !== catId).map(c => `<a href="/katalog/${c.id}/" style="color:var(--rasp);font-weight:700">${c.name}</a>`).join(' · ')}</p></div>`;
 }
 /* Detail produk */
 function pageDetail(id) {
   const p = getP(id);
-  if (!p) return `<div class="wrap page empty"><h2>Produk tidak ditemukan</h2><a class="btn" href="#/katalog">Ke Katalog</a></div>`;
+  if (!p) return `<div class="wrap page empty"><h2>Produk tidak ditemukan</h2><a class="btn" href="/katalog/">Ke Katalog</a></div>`;
   startTrack(id);
   const S = { size: null, card: -1, f: {}, pos: {}, st: {}, gone: [], sel: null, qty: 1, varian: '' };
   setTimeout(() => {
@@ -407,7 +407,7 @@ function pageDetail(id) {
     $('#add').onclick = () => { if (check()) { addToCart(id, S.size, cardData(), false, S.qty, S.varian); toast('Berhasil dimasukkan ke keranjang 🌸'); } };
     $('#buy').onclick = () => {   // Beli Langsung: masukkan ke keranjang (hanya produk ini terpilih) lalu ke checkout
       if (!check()) return;
-      addToCart(id, S.size, cardData(), true, S.qty, S.varian); location.hash = '#/checkout';
+      addToCart(id, S.size, cardData(), true, S.qty, S.varian); go('/checkout/');
     };
     $('#dlcard').onclick = async () => {   // simpan hasil kartu sebagai PNG
       const b = $('#dlcard'); b.disabled = true;
@@ -422,7 +422,7 @@ function pageDetail(id) {
   });
   return `<div class="wrap page"><div class="detail"><div><img class="main-ph" id="mainph" src="${p.photos[0]}" alt="${esc(p.name)}">
   <div class="thumbs">${p.photos.map((ph, i) => `<button data-i="${i}" class="${i ? '' : 'on'}" aria-label="Foto ${i + 1}"><img src="${ph}" alt=""></button>`).join('')}</div></div>
-  <div class="info"><small>${esc(catName(p.cat))}</small><h1>${esc(p.name)} ${soldOut(p) ? '<span class="tag" style="position:static">Sold Out</span>' : ''}</h1>
+  <div class="info"><nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Beranda</a></li><li><a href="/katalog/">Katalog</a></li><li><a href="/katalog/${p.cat}/">${esc(catName(p.cat))}</a></li></ol></nav><h1>${esc(p.name)} ${soldOut(p) ? '<span class="tag" style="position:static">Sold Out</span>' : ''}</h1>
   <div class="price" id="price"></div><div id="stock" class="warn" style="color:var(--olive)"></div>
   <p>${esc(p.desc)}</p>
   <div class="meta">⏱ Estimasi pengerjaan: ${esc(p.est)}<br>🌸 Jenis: ${esc(p.flowers)}<br>🎨 Warna: ${esc(p.colors.join(', '))}</div>
@@ -443,7 +443,7 @@ function pageDetail(id) {
 /* Keranjang */
 function pageCart() {
   const cart = loadCart(), notes = [];
-  if (!cart.length) return `<div class="wrap page"><div class="empty">${ICON.cart.replace('stroke-width="2"', 'stroke-width="1.2"')}<h2>Keranjangmu Masih Kosong</h2><p>Yuk, temukan buket yang pas untuk ceritamu hari ini.</p><br><a class="btn" href="#/katalog">Cari Buket Yuk!</a></div></div>`;
+  if (!cart.length) return `<div class="wrap page"><div class="empty">${ICON.cart.replace('stroke-width="2"', 'stroke-width="1.2"')}<h2>Keranjangmu Masih Kosong</h2><p>Yuk, temukan buket yang pas untuk ceritamu hari ini.</p><br><a class="btn" href="/katalog/">Cari Buket Yuk!</a></div></div>`;
   let total = 0, rows = '';
   cart.forEach((i, idx) => {
     const p = getP(i.id); if (!p) return;
@@ -458,7 +458,7 @@ function pageCart() {
   });
   saveCart(cart);
   const any = cart.some(i => getP(i.id) && eligible(i, getP(i.id)));
-  return `<div class="wrap page"><h2>Keranjang</h2>${notes.map(n => `<p class="warn">ℹ ${esc(n)}</p>`).join('')}${rows}
+  return `<div class="wrap page"><h1 class="pg-h">Keranjang</h1>${notes.map(n => `<p class="warn">ℹ ${esc(n)}</p>`).join('')}${rows}
   <div class="total"><div>Total<br><b>${rp(total)}</b></div><div class="tot-btns"><button class="btn" id="checkout" ${any ? '' : 'aria-disabled="true"'}>Checkout</button></div></div></div>`;
 }
 function bindCart() {
@@ -470,7 +470,7 @@ function bindCart() {
     else if (t.dataset.d !== undefined) cart.splice(+t.dataset.d, 1);
     else if (t.id === 'checkout') {
       if (!cart.some(i => getP(i.id) && eligible(i, getP(i.id)))) toast('Centang minimal satu produk yang tersedia');
-      else location.hash = '#/checkout';
+      else go('/checkout/');
       ch = false;
     } else ch = false;
     if (ch) { saveCart(cart); const y = scrollY; app.innerHTML = pageCart(); scrollTo(0, y); }
@@ -484,7 +484,7 @@ function pageFaq() {
     $$('.faq-item').forEach(i => { i.classList.remove('open'); $('.faq-q', i).setAttribute('aria-expanded', 'false'); });   // hanya satu terbuka
     if (!was) { item.classList.add('open'); q.setAttribute('aria-expanded', 'true'); }
   });
-  return `<div class="wrap page"><h2>FAQ</h2>${FAQ.map(f => `<div class="faq-item"><button class="faq-q" aria-expanded="false">${f[0]}<i>+</i></button><div class="faq-a"><div>${f[1]}</div></div></div>`).join('')}</div>`;
+  return `<div class="wrap page"><h1 class="pg-h">FAQ – Pertanyaan Umum</h1>${FAQ.map(f => `<div class="faq-item"><button class="faq-q" aria-expanded="false">${f[0]}<i>+</i></button><div class="faq-a"><div>${f[1]}</div></div></div>`).join('')}</div>`;
 }
 
 /* ---------- Recently Viewed: hitung durasi aktif di Detail ---------- */
@@ -628,13 +628,13 @@ const checkoutRows = () => loadCart().map(i => ({ i, p: getP(i.id) })).filter(x 
 const newToken = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
 function pageCheckout() {
   const rows = checkoutRows();
-  if (!rows.length) return `<div class="wrap page"><div class="empty">${ICON.cart.replace('stroke-width="2"', 'stroke-width="1.2"')}<h2>Belum Ada Produk yang Dipilih</h2><p>Pilih produk di keranjang atau gunakan Beli Langsung untuk melanjutkan.</p><br><a class="btn" href="#/keranjang">Ke Keranjang</a> <a class="btn alt" href="#/katalog">Ke Katalog</a></div></div>`;
+  if (!rows.length) return `<div class="wrap page"><div class="empty">${ICON.cart.replace('stroke-width="2"', 'stroke-width="1.2"')}<h2>Belum Ada Produk yang Dipilih</h2><p>Pilih produk di keranjang atau gunakan Beli Langsung untuk melanjutkan.</p><br><a class="btn" href="/keranjang/">Ke Keranjang</a> <a class="btn alt" href="/katalog/">Ke Katalog</a></div></div>`;
   const d = Object.assign({ name: '', phone: '', address: '', method: 'pickup', pickTime: '', delTime: '', pay: '', token: '', va: {} }, jget(sessionStorage, DRAFT_KEY, {}));
   if (!d.token) d.token = newToken();
   const tv = v => okTime(v) ? v : '';
   const cards = rows.map((r, n) => ({ r, n })).filter(x => x.r.i.card && x.r.i.card.t >= 0);
   setTimeout(() => bindCheckout(d, rows));
-  return `<div class="wrap page co-page"><h2>Checkout</h2><div class="co"><div class="co-main">
+  return `<div class="wrap page co-page"><h1 class="pg-h">Checkout</h1><div class="co"><div class="co-main">
   <section class="box"><h3>Data Pemesan</h3>
     <label class="fld">Nama lengkap<input id="f-name" type="text" autocomplete="name" maxlength="60" value="${esc(d.name)}"><small class="err" id="e-name"></small></label>
     <label class="fld">Nomor telepon<input id="f-phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="18" placeholder="contoh: 081234567890" value="${esc(d.phone)}"><small class="err" id="e-phone"></small></label></section>
@@ -716,10 +716,10 @@ function bindCheckout(d, rows) {
     const unbusy = () => { busy = false; btn.disabled = false; btn.textContent = 'Konfirmasi Pesanan'; };
     try {
       const cur = checkoutRows();   // cek ulang stok & pilihan keranjang
-      if (!cur.length || cur.length !== rows.length || cur.some((c, k) => itemKey(c.i) !== itemKey(rows[k].i) || c.i.qty !== rows[k].i.qty)) { toast('Isi keranjang berubah, silakan periksa kembali'); location.hash = '#/keranjang'; return; }
+      if (!cur.length || cur.length !== rows.length || cur.some((c, k) => itemKey(c.i) !== itemKey(rows[k].i) || c.i.qty !== rows[k].i.qty)) { toast('Isi keranjang berubah, silakan periksa kembali'); go('/keranjang/'); return; }
       const { list, error } = loadOrders();
       const dup = list.find(o => o.token === d.token);   // tombol ditekan lebih dari sekali
-      if (dup) { location.replace('#/berhasil/' + dup.id); return; }
+      if (dup) { go('/berhasil/?no=' + encodeURIComponent(dup.id), true); return; }
       if (error) { try { localStorage.setItem(ORDERS_KEY + '_rusak', localStorage.getItem(ORDERS_KEY) || ''); } catch (e) { } }
       const id = newOrderId(list), del = d.method === 'delivery', saved = [];
       let imgFail = false;
@@ -751,7 +751,7 @@ function bindCheckout(d, rows) {
       saveCart(loadCart().filter(i => !keys.has(itemKey(i))));
       try { sessionStorage.removeItem(DRAFT_KEY); } catch (e) { }
       if (imgFail) toast('Pesanan tersimpan. Gambar kartu akan dibuat ulang saat dibuka.');
-      location.replace('#/berhasil/' + id);
+      go('/berhasil/?no=' + encodeURIComponent(id), true);
     } catch (e) { toast('Terjadi kesalahan, silakan coba lagi'); unbusy(); }
   };
   render();
@@ -761,19 +761,19 @@ function bindCheckout(d, rows) {
 const statusBadges = o => `<span class="bdg st-${o.status}">${orderLabel(o)}</span><span class="bdg pay-${o.payStatus}">${PAY_LABEL[o.payStatus] || o.payStatus}</span>`;
 function ordersProblem(error) {
   return `<div class="wrap page"><div class="empty"><h2>Data Pesanan Tidak Dapat Dibaca</h2><p>${error ? 'Data pesanan di browser ini rusak atau tidak dapat diakses.' : 'Pesanan tidak ditemukan.'}</p><br>
-  <a class="btn" href="#/pesanan">Riwayat Pesanan</a> <a class="btn alt" href="#/katalog">Ke Katalog</a>${error ? '<br><br><button class="btn alt" id="resetOrders">Reset Data Pesanan</button>' : ''}</div></div>`;
+  <a class="btn" href="/pesanan/">Riwayat Pesanan</a> <a class="btn alt" href="/katalog/">Ke Katalog</a>${error ? '<br><br><button class="btn alt" id="resetOrders">Reset Data Pesanan</button>' : ''}</div></div>`;
 }
 const itemPhoto = i => i.photo || ((getP(i.id) || { photos: [''] }).photos[0]);   // foto dari data pesanan; cadangan: data produk
 function pageHistory() {
   const { list, error } = loadOrders();
   setTimeout(() => { const b = $('#resetOrders'); if (b) b.onclick = () => { if (confirm('Hapus data pesanan yang rusak di browser ini?')) { try { localStorage.setItem(ORDERS_KEY + '_rusak', localStorage.getItem(ORDERS_KEY) || ''); localStorage.removeItem(ORDERS_KEY); } catch (e) { } route(); } }; });
   if (error) return ordersProblem(true);
-  if (!list.length) return `<div class="wrap page"><div class="empty"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICON_PKG}</svg><h2>Belum Ada Pesanan</h2><p>Pesanan yang kamu buat akan muncul di sini. Yuk, pilih buket pertamamu!</p><br><a class="btn" href="#/katalog">Lihat Katalog</a></div></div>`;
-  return `<div class="wrap page"><h2>Riwayat Pesanan</h2>${list.map(o => `<article class="box ord">
+  if (!list.length) return `<div class="wrap page"><div class="empty"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICON_PKG}</svg><h2>Belum Ada Pesanan</h2><p>Pesanan yang kamu buat akan muncul di sini. Yuk, pilih buket pertamamu!</p><br><a class="btn" href="/katalog/">Lihat Katalog</a></div></div>`;
+  return `<div class="wrap page"><h1 class="pg-h">Riwayat Pesanan</h1>${list.map(o => `<article class="box ord">
     <div class="ord-h"><div><b>${esc(o.id)}</b><br><small class="muted">${fmtDate(o.createdAt)}</small></div><div class="bdgs">${statusBadges(o)}</div></div>
     <ul class="ord-items">${o.items.map(i => `<li class="ord-li"><img class="ord-th" src="${esc(itemPhoto(i))}" alt="${esc(i.name)}" loading="lazy" width="56" height="56"><span>${esc(i.name)} · ${itemMeta(i)} × ${i.qty}</span></li>`).join('')}</ul>
     <dl class="kv"><div><dt>Total</dt><dd><b>${rp(o.total)}</b></dd></div><div><dt>Pembayaran</dt><dd>${esc(payName(o.pay))}</dd></div><div><dt>${methodLabel(o)}</dt><dd>${orderTimeLabel(o)}: ${esc(o.time)}</dd></div></dl>
-    <a class="btn sm" href="#/pesanan/${encodeURIComponent(o.id)}">Lihat Detail &amp; Bukti Pesanan</a></article>`).join('')}</div>`;
+    <a class="btn sm" href="/pesanan/?no=${encodeURIComponent(o.id)}">Lihat Detail &amp; Bukti Pesanan</a></article>`).join('')}</div>`;
 }
 function updateOrder(id, fn) {
   const { list, error } = loadOrders(); const o = list.find(x => x.id === id);
@@ -795,7 +795,7 @@ function pageOrder(id) {
   <section class="box"><h3>Rincian Harga</h3><div class="sumtot"><div><span>Subtotal produk</span><span>${rp(o.subtotal)}</span></div><div><span>Biaya pengiriman</span><span>${rp(o.shipping)}</span></div><div class="g"><span>Total pembayaran</span><b>${rp(o.total)}</b></div></div></section>
   <section class="box"><h3>Pembayaran: ${esc(payName(o.pay))}</h3>${payInfoHTML(o.pay, o.total, o.va, o.token || o.id)}</section>
   <div class="chips"><button class="btn alt" id="cancelOrder" type="button">Batalkan Pesanan</button></div>
-  <div class="chips"><a class="btn" href="#/pesanan">Lihat Riwayat Pesanan</a><a class="btn alt" href="#/katalog">Kembali ke Katalog</a></div></div>`;
+  <div class="chips"><a class="btn" href="/pesanan/">Lihat Riwayat Pesanan</a><a class="btn alt" href="/katalog/">Kembali ke Katalog</a></div></div>`;
 }
 /* Halaman setelah checkout berhasil */
 function pageSuccess(id) {
@@ -804,7 +804,7 @@ function pageSuccess(id) {
   return `<div class="wrap page done-pg"><div class="done" role="status">
     <svg class="done-ic" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="29" fill="#FFEEEE" stroke="#B32F4E" stroke-width="3"/><path d="M19 33l9 9 17-19" fill="none" stroke="#8D9A2E" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>
     <h2>Pesanan Berhasil!</h2><p>Pesananmu sudah berhasil dibuat. Nomor pesanan: <b>${esc(o.id)}</b></p>
-    <div class="chips"><a class="btn" href="#/pesanan/${encodeURIComponent(o.id)}">Lihat Ringkasan Pesanan</a><a class="btn alt" href="#/katalog">Kembali ke Katalog</a></div></div></div>`;
+    <div class="chips"><a class="btn" href="/pesanan/?no=${encodeURIComponent(o.id)}">Lihat Ringkasan Pesanan</a><a class="btn alt" href="/katalog/">Kembali ke Katalog</a></div></div></div>`;
 }
 function bindOrder(o) {
   const cb = $('#cancelOrder');
@@ -815,7 +815,7 @@ function bindOrder(o) {
     if (!saveOrders(list.filter(x => x.id !== o.id))) { toast('Gagal membatalkan pesanan, coba lagi'); return; }
     (cur ? cur.items : o.items).forEach(it => { if (it.card && it.card.img) delImg(it.card.img); });
     toast('Pesanan dibatalkan');
-    location.hash = '#/pesanan';
+    go('/pesanan/');
   };
   $$('.cardpng').forEach(async img => {   // gambar kartu: dari penyimpanan, atau digambar ulang bila hilang
     const par = img.parentElement, it = o.items[+img.dataset.i], note = par.querySelector('.cardnote'), dl = par.querySelector('.dl'), alt = par.querySelector('.cardhtml');
@@ -827,31 +827,54 @@ function bindOrder(o) {
 }
 const ICON_PKG = '<path d="M21 10V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l2-1.14"/><path d="M16.5 9.4 7.5 4.21"/><path d="m3.29 7 8.7 5 8.71-5"/><path d="M12 22V12"/><circle cx="18.5" cy="15.5" r="2.5"/><path d="M20.27 17.27 22 19"/>';
 
-/* ---------- 5) ROUTER ---------- */
+/* ---------- 5) ROUTER (URL bersih: /katalog/fresh, /produk/f1, ...) ----------
+   Memakai History API supaya setiap halaman punya alamat sendiri yang bisa
+   diindeks Google & dibaca AI. Tautan lama berformat #/... otomatis dialihkan. */
 let prevHash = '', fromHash = '';
+const PRIVATE_PAGES = ['keranjang', 'checkout', 'pesanan', 'berhasil'];
+function curPath() { return (location.pathname.replace(/\/index\.html$/, '/').replace(/\/+$/, '') || '/'); }
+const slash = p => p === '/' || /\.\w+$/.test(p) ? p : p.replace(/\/*$/, '/');   // /produk/f1 -> /produk/f1/ (sama dengan canonical)
+function go(path, replace) {   // pindah halaman tanpa memuat ulang
+  const u = new URL(path, location.origin), to = slash(u.pathname) + u.search;
+  if (!replace && to === location.pathname + location.search) { scrollTo(0, 0); return; }
+  jset(sessionStorage, 'sebuket_scroll_' + prevHash, scrollY);
+  history[replace ? 'replaceState' : 'pushState'](null, '', to);
+  route();
+}
 function route() {
   endTrack();
-  const h = location.hash.slice(1) || '/home', [, pg, arg] = h.split('/');
+  if (location.hash.startsWith('#/')) {   // kompatibel dengan tautan lama: /#/produk/f1 -> /produk/f1
+    const old = location.hash.slice(1), [, opg, oarg] = old.split('/');
+    const to = opg === 'home' || !opg ? '/' : (opg === 'pesanan' || opg === 'berhasil') && oarg ? `/${opg}/?no=${oarg}` : slash(old);
+    history.replaceState(null, '', to);
+  }
+  const path = curPath();
+  const want = path === '/home' ? '/' : slash(path);
+  if (want !== location.pathname) history.replaceState(null, '', want + location.search);
+  const h = (path === '/home' ? '/' : path) + location.search, [, pg = '', seg] = path.split('/');
+  const q = new URLSearchParams(location.search).get('no') || '';
+  const arg = PRIVATE_PAGES.includes(pg) ? q : decodeURIComponent(seg || '');
   if (pg === 'produk') fromHash = prevHash && !prevHash.startsWith('/produk') ? prevHash : '';
   app.onclick = null;
-  let html, nav = pg;
-  if (pg === 'katalog') html = arg ? pageCategory(arg) : pageCatalog();
-  else if (pg === 'produk') { html = pageDetail(arg); nav = 'katalog'; }
+  let html, nav = pg, found = true;
+  if (pg === 'katalog') { html = arg ? pageCategory(arg) : pageCatalog(); found = !arg || !!catOf(arg); }
+  else if (pg === 'produk') { html = pageDetail(arg); nav = 'katalog'; found = !!getP(arg); }
   else if (pg === 'keranjang') { html = pageCart(); setTimeout(bindCart); }
   else if (pg === 'faq') html = pageFaq();
   else if (pg === 'checkout') { html = pageCheckout(); nav = 'keranjang'; }
-  else if (pg === 'berhasil') { html = pageSuccess(decodeURIComponent(arg || '')); nav = 'pesanan'; }
-  else if (pg === 'pesanan') { html = arg ? pageOrder(decodeURIComponent(arg)) : pageHistory(); nav = 'pesanan'; }
-  else { html = pageHome(); nav = 'home'; }
+  else if (pg === 'berhasil') { html = pageSuccess(arg); nav = 'pesanan'; }
+  else if (pg === 'pesanan') { html = arg ? pageOrder(arg) : pageHistory(); nav = 'pesanan'; }
+  else if (pg === '' || pg === 'home') { html = pageHome(); nav = 'home'; }
+  else { html = pageNotFound(); nav = ''; found = false; }
   app.innerHTML = html;
-  if (['katalog', 'produk', 'keranjang', 'faq', 'checkout', 'pesanan'].includes(pg)) {
+  if (['katalog', 'produk', 'keranjang', 'faq', 'checkout', 'pesanan'].includes(pg) && $('.wrap', app)) {
     $('.wrap', app).insertAdjacentHTML('afterbegin', '<button class="back" id="gback">← Kembali</button>');
     $('#gback').onclick = () => {
-      if (pg === 'katalog' && arg) location.hash = '#/katalog';              // kategori -> Katalog
-      else if (pg === 'produk') fromHash ? history.back() : (location.hash = '#/katalog' + (getP(arg) ? '/' + getP(arg).cat : ''));
-      else if (pg === 'checkout') location.hash = '#/keranjang';
-      else if (pg === 'pesanan' && arg) location.hash = '#/pesanan';      // detail pesanan -> Riwayat Pesanan
-      else location.hash = '#/home';                                       // halaman awal (Katalog, Keranjang, FAQ, Riwayat) -> Beranda
+      if (pg === 'katalog' && arg) go('/katalog/');                          // kategori -> Katalog
+      else if (pg === 'produk') fromHash ? history.back() : go('/katalog/' + (getP(arg) ? getP(arg).cat + '/' : ''));
+      else if (pg === 'checkout') go('/keranjang/');
+      else if (pg === 'pesanan' && arg) go('/pesanan/');                     // detail pesanan -> Riwayat Pesanan
+      else go('/');                                                         // halaman awal -> Beranda
     };
   }
   $$('header a[data-nav]').forEach(a => a.classList.toggle('active', a.dataset.nav === nav));
@@ -861,12 +884,19 @@ function route() {
   scrollTo(0, back ? jget(sessionStorage, 'sebuket_scroll_' + h, 0) : 0);
   prevHash = h; observeReveal();
 }
-addEventListener('hashchange', () => { jset(sessionStorage, 'sebuket_scroll_' + prevHash, window.__lastScroll || 0); route(); });
+function pageNotFound() {
+  return `<div class="wrap page"><div class="empty"><h1 class="pg-h">Halaman Tidak Ditemukan</h1><p>Maaf, halaman yang kamu cari tidak tersedia. Yuk, lihat koleksi buket Sebuket.</p><br><a class="btn" href="/katalog/">Lihat Katalog</a> <a class="btn alt" href="/">Ke Beranda</a></div></div>`;
+}
+addEventListener('popstate', () => { jset(sessionStorage, 'sebuket_scroll_' + prevHash, window.__lastScroll || 0); route(); });
+addEventListener('hashchange', () => { if (location.hash.startsWith('#/')) route(); });
 addEventListener('scroll', () => { window.__lastScroll = scrollY; }, { passive: true });
-document.addEventListener('click', e => {   // klik kartu produk => buka detail (satu navigasi saja)
-  const c = e.target.closest('.card[data-id]'); if (c) { jset(sessionStorage, 'sebuket_scroll_' + prevHash, scrollY); location.hash = '#/produk/' + c.dataset.id; }
+document.addEventListener('click', e => {   // tautan internal => pindah halaman tanpa reload
+  if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+  const a = e.target.closest('a[href]'); if (!a || a.target || a.hasAttribute('download')) return;
+  const u = new URL(a.href, location.href);
+  if (u.origin !== location.origin || /\.\w+$/.test(u.pathname) || (u.hash && u.pathname === location.pathname)) return;
+  e.preventDefault(); go(u.pathname + u.search);
 });
-document.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.matches('.card[data-id]')) e.target.click(); });
 $('#burger').onclick = () => { const o = $('#nav').classList.toggle('open'); $('#burger').setAttribute('aria-expanded', o); };
 // Tombol WhatsApp mengambang => buka WhatsApp toko (nomor dari CONFIG.wa)
 const waBtn = $('#waFloat');
@@ -876,7 +906,7 @@ else { waBtn.removeAttribute('target'); waBtn.onclick = e => { e.preventDefault(
 const hasSub = $('.has-sub');   // menu Katalog menutup setelah diklik, muncul lagi saat kursor datang kembali
 hasSub.addEventListener('click', e => { if (e.target.closest('a')) { hasSub.classList.add('closed'); if (document.activeElement) document.activeElement.blur(); } });
 hasSub.addEventListener('mouseleave', () => hasSub.classList.remove('closed'));
-$('#catSub').innerHTML = '<a href="#/katalog">Semua Kategori</a>' + CATEGORIES.map(c => `<a href="#/katalog/${c.id}">${c.name}</a>`).join('');
+$('#catSub').innerHTML = '<a href="/katalog/">Semua Kategori</a>' + CATEGORIES.map(c => `<a href="/katalog/${c.id}/">${c.name}</a>`).join('');
 
 /* ---------- INTRO BUNGA MEKAR (pengaturan ada di sini) ---------- */
 const INTRO = {
@@ -932,7 +962,7 @@ function buildIntro() {
   const el = document.createElement('div');
   el.id = 'intro'; el.setAttribute('aria-label', 'Intro Sebuket');
   el.innerHTML = `<div class="i-flowers"><div class="i-floor"></div><svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${SYMBOLS}${[...base, ...items].map(draw).join('')}</svg></div>
-  <div class="i-bud"></div><div class="i-panel"><h1 class="i-name">${INTRO.title}</h1><p class="i-tag">${INTRO.tagline}</p><p class="i-about">${INTRO.about}</p></div>
+  <div class="i-bud"></div><div class="i-panel"><p class="i-name">${INTRO.title}</p><p class="i-tag">${INTRO.tagline}</p><p class="i-about">${INTRO.about}</p></div>
   <button class="i-skip" type="button">Lewati</button>`;
   return el;
 }

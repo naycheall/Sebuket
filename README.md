@@ -29,7 +29,7 @@ sebuket/
 ```
 
 ## SEO (robots.txt, sitemap.xml, llms.txt)
-Domain di ketiga file masih memakai `https://sebuket.vercel.app`. Jika kamu memakai domain lain, ganti semua kemunculannya. Perbarui juga harga/produk di `llms.txt` bila katalog berubah.
+Domain di ketiga file masih memakai `https://sebuket.netlify.app`. Jika kamu memakai domain lain, ganti semua kemunculannya. Perbarui juga harga/produk di `llms.txt` bila katalog berubah.
 
 ## Menjalankan di komputer
 Cara cepat: klik dua kali `index.html`. Tampilan dan keranjang berfungsi, tetapi tombol **Unduh Kartu** dan gambar kartu di bukti pesanan butuh server karena browser memblokir foto latar pada file lokal.
