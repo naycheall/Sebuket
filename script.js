@@ -165,7 +165,7 @@ const SEO = (() => {
   const sameAs = [C.igUrl ? C.igUrl.split('?')[0] : '', C.maps.split('?')[0]].filter(Boolean);
   const business = {
     '@type': ['Florist', 'LocalBusiness'], '@id': ORG, name: C.name, alternateName: C.name + ' – ' + C.tagline,
-    slogan: C.tagline, url: S + '/', image: [abs(C.ogImage)],
+    slogan: C.tagline, url: S + '/', logo: abs('icon-512.png'), image: [abs(C.ogImage)],
     description: `${C.name} adalah toko buket bunga di ${C.locality}, ${C.city}, ${C.region} yang merangkai buket bunga segar, buket bunga artificial, buket uang, dan buket snack untuk wisuda, ulang tahun, anniversary, dan momen spesial. Tersedia kartu ucapan gratis, ambil sendiri atau pengiriman.`,
     telephone: '+' + C.wa, priceRange: C.priceRange, currenciesAccepted: 'IDR',
     paymentAccepted: 'Transfer Bank (BCA, BNI, Mandiri), QRIS, Tunai',
@@ -313,7 +313,7 @@ const app = $('#app');
 const catName = id => (catOf(id) || { name: id }).name;
 function productCard(p, home) {
   return `<a class="card reveal" href="/produk/${p.id}/" data-id="${p.id}">
-    <div class="ph"><img loading="lazy" src="${p.photos[0]}" alt="${esc(p.name)}">
+    <div class="ph"><img loading="lazy" decoding="async" width="400" height="500" src="${p.photos[0]}" alt="Buket ${esc(p.name)} – ${esc(catName(p.cat))} Sebuket">
     ${!home && soldOut(p) ? '<span class="tag">Sold Out</span>' : ''}</div>
     <div class="cb"><small>${esc(catName(p.cat))}</small><h3>${esc(p.name)}</h3><p class="pr">Mulai ${rp(minPrice(p))}</p>
     ${home ? '' : '<span class="btn sm">Lihat Detail</span>'}</div></a>`;
@@ -333,7 +333,7 @@ function pageHome() {
   const faqPrev = FAQ.slice(0, 3).map(f => `<div class="step"><b>?</b><strong>${f[0]}</strong></div>`).join('');
   const link = (ok, href, txt) => ok ? `<a href="${href}" target="_blank" rel="noopener">${txt}</a>` : `<a class="off" aria-disabled="true">${txt}</a>`;
   return `<div class="wrap page">
-  <section class="hero"><video class="hero-video" src="video/hero.mp4" poster="video/hero-poster.jpeg" autoplay muted loop playsinline preload="auto"></video><div class="hero-in"><span class="script">${CONFIG.tagline}</span><h1>Buket cantik untuk setiap cerita</h1>
+  <section class="hero"><video class="hero-video" src="video/hero.mp4" poster="video/hero-poster.jpeg" autoplay muted loop playsinline preload="metadata" aria-label="Video buket bunga Sebuket"></video><div class="hero-in"><span class="script">${CONFIG.tagline}</span><h1>Buket cantik untuk setiap cerita</h1>
   <p>Kami percaya setiap buket memiliki cerita tersendiri. Sebuket merangkai bunga segar, artifisial, uang, snack, hingga custom untuk menemani wisuda, ulang tahun, dan momen spesialmu. Pilih warna, ukuran, dan budget-mu sendiri dengan mudah langsung melalui website kami.</p></div></section>
   <section><h2>Pilih Kategori</h2><div class="tiles">${CATEGORIES.map(c => `<a class="tile reveal" href="/katalog/${c.id}/"><span class="tile-ic"><img ${catImg(c)} alt=""></span><span>${c.name}</span></a>`).join('')}</div></section>
   <section><div class="sec-head"><h2>Pilihan Buket</h2><a href="/katalog/">Lihat Semua</a></div><div class="grid">${grid}</div></section>

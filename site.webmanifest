@@ -1,0 +1,16 @@
+{
+  "name": "Sebuket – Satu Buket, Satu Cerita",
+  "short_name": "Sebuket",
+  "description": "Toko buket bunga di Madiun: bunga segar, artificial, buket uang, dan buket snack.",
+  "lang": "id",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#FFFFFF",
+  "theme_color": "#B32F4E",
+  "icons": [
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml" }
+  ]
+}

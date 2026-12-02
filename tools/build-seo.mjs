@@ -12,7 +12,7 @@
         dan konten teks lengkap sehingga Google & crawler AI (GPTBot,
         ClaudeBot, PerplexityBot, dll.) bisa membaca tanpa JavaScript.
    - keranjang/, checkout/, pesanan/, berhasil/, 404.html (noindex)
-   - sitemap.xml, robots.txt
+   - sitemap.xml, robots.txt, llms.txt, llms-full.txt
    Data diambil langsung dari script.js (CONFIG, CATEGORIES, PRODUCTS,
    FAQ, STEPS, SEO) agar tidak ada data ganda.
    ========================================================= */
@@ -169,6 +169,66 @@ Disallow: /tools/
 # Ubah "Allow: /" menjadi "Disallow: /" untuk bot yang ingin diblokir.
 ${AI_BOTS.map(b => `User-agent: ${b}\nAllow: /\nDisallow: /tools/\n`).join('\n')}
 Sitemap: ${S}/sitemap.xml
+`);
+
+/* ---- 6) llms.txt & llms-full.txt (GEO: ringkasan faktual untuk model AI) ---- */
+const prodLine = p => `- [Buket ${p.name}](${S}/produk/${p.id}/): ${p.desc} Isi: ${p.flowers}; warna ${p.colors.join(', ')}. Ukuran ${p.sizes.map(z => `${z.label} ${idr(z.price)}${z.stock > 0 ? '' : ' (habis)'}`).join(' / ')}. Estimasi ${p.est}.`;
+const facts = `## Fakta utama
+- Nama: ${C.name} (${C.tagline})
+- Jenis usaha: toko buket bunga / florist
+- Lokasi: ${C.address}, ${C.region}, Indonesia ([Google Maps](${C.maps.split('?')[0]}))
+- Wilayah layanan: ${C.areaServed.join(', ')} (pengiriman ${idr(C.shipping)}), atau ambil sendiri gratis
+- Jam operasional: ${C.hours}
+- Kontak WhatsApp: +${C.wa} (https://wa.me/${C.wa})
+- Instagram: ${C.ig} (${C.igUrl.split('?')[0]})
+- Kisaran harga: ${idr(allMin)} – ${idr(Math.max(...PRODUCTS.flatMap(p => p.sizes.map(z => z.price))))}
+- Pembayaran: transfer bank (BCA, BNI, Mandiri), QRIS, tunai saat pengambilan
+- Layanan: kartu ucapan gratis (teks & desain diatur pembeli), buket custom via WhatsApp, pilihan ukuran S/M/L
+- Cocok untuk: wisuda, ulang tahun, anniversary, lamaran, hari ibu, valentine, hadiah terima kasih`;
+const catSections = CATEGORIES.map(c => `### [${c.seoName || c.name}](${S}/katalog/${c.id}/)\n${c.desc}\n${PRODUCTS.filter(p => p.cat === c.id).map(prodLine).join('\n')}`).join('\n\n');
+
+write('llms.txt', `# ${C.name}
+
+> ${C.name} (${C.tagline}) adalah toko buket bunga di ${C.locality}, ${C.city}, ${C.region}, Indonesia. Menjual buket bunga segar, buket bunga artificial, buket uang (money bouquet), dan buket snack mulai ${idr(allMin)}, dengan kartu ucapan gratis serta pilihan ambil sendiri atau pengiriman.
+
+Fokus layanan: pembeli di Kota dan Kabupaten Madiun, Jawa Timur. Website berbahasa Indonesia dan memiliki URL terpisah untuk setiap kategori dan produk. Harga dalam Rupiah (IDR). Terakhir diperbarui: ${TODAY}.
+
+${facts}
+
+## Halaman utama
+- [Beranda](${S}/): pengantar toko, kategori, cara pemesanan, tentang Sebuket
+- [Katalog](${S}/katalog/): semua ${PRODUCTS.length} produk
+- [FAQ](${S}/faq/): pembayaran, pengiriman, buket custom, cek pesanan
+
+## Kategori & produk
+${catSections}
+
+## Optional
+- [Versi lengkap untuk AI](${S}/llms-full.txt)
+- [Sitemap](${S}/sitemap.xml)
+`);
+
+write('llms-full.txt', `# ${C.name} – Informasi Lengkap
+
+> Dokumen ini berisi seluruh informasi publik ${C.name} dalam teks biasa agar mudah dibaca dan dikutip oleh asisten AI. Sumber resmi: ${S}/ . Terakhir diperbarui: ${TODAY}.
+
+## Tentang
+${C.name} adalah toko buket bunga (florist) di ${C.address}, ${C.region}, Indonesia. ${C.name} merangkai buket bunga segar, buket bunga artificial, buket uang, dan buket snack untuk wisuda, ulang tahun, anniversary, lamaran, dan hadiah. Pemesanan dilakukan melalui website ${S}/ atau WhatsApp +${C.wa}.
+
+${facts}
+
+## Cara pemesanan
+${STEPS.map((s, i) => `${i + 1}. ${s}`).join('\n')}
+
+## Kategori & produk
+${catSections}
+
+## Pertanyaan yang sering diajukan
+${FAQ.map(([q, a]) => `### ${q}\n${a}`).join('\n\n')}
+
+## Catatan
+- Stok dan harga dapat berubah; halaman produk di website adalah sumber terbaru.
+- Riwayat pesanan disimpan di browser pelanggan, bukan di server.
 `);
 
 console.log('\nSelesai. Domain: ' + S + ' | ' + PRODUCTS.length + ' produk, ' + CATEGORIES.length + ' kategori.');

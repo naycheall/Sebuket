@@ -9,8 +9,8 @@ desktop.ini
 *.swp
 *~
 
-# ---------- Vercel (dibuat otomatis saat memakai Vercel CLI) ----------
-.vercel/
+# ---------- Netlify (dibuat otomatis saat memakai Netlify CLI) ----------
+.netlify/
 
 # ---------- Rahasia & konfigurasi lokal ----------
 .env
@@ -23,5 +23,3 @@ npm-debug.log*
 # ---------- Cadangan & arsip ----------
 *.bak
 *.zip
-.env.example
-.gitignore
