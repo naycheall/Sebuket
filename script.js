@@ -28,7 +28,8 @@ const CONFIG = {
   shipping: 15000,                       // ongkos kirim (Rp)
   priceRange: 'Rp40.000 - Rp500.000',
   founded: '',                           // tahun berdiri, mis. '2025' (opsional)
-  ogImage: 'video/hero-poster.jpeg'      // gambar pratinjau saat link dibagikan (WhatsApp, Facebook, X)
+  ogImage: 'video/hero-poster.jpeg',     // gambar pratinjau saat link dibagikan (WhatsApp, Facebook, X)
+  reviewSchema: false                    // true = kirim REVIEWS ke Google sebagai data ulasan (hanya review yang punya 'bintang'). Biarkan false untuk situs nyata kecuali review benar-benar dari pelanggan.
 };
 // Merapikan nomor WA otomatis: "0812-3456-7890" atau "+62 812 3456 7890" => "6281234567890"
 (function () {
@@ -176,8 +177,9 @@ const SEO = (() => {
     knowsAbout: ['buket bunga', 'buket bunga segar', 'buket bunga artificial', 'buket uang', 'buket snack', 'buket wisuda', 'hadiah ulang tahun', 'rangkaian bunga'],
     hasOfferCatalog: { '@type': 'OfferCatalog', name: 'Katalog Buket ' + C.name, itemListElement: CATEGORIES.map(c => ({ '@type': 'OfferCatalog', name: c.seoName || c.name, url: U('/katalog/' + c.id) })) }
   };
-  // ulasan pelanggan asli dari REVIEWS (tanpa angka bintang karena datanya tidak ada)
-  if (REVIEWS.length) business.review = REVIEWS.map(r => ({ '@type': 'Review', author: { '@type': 'Person', name: r.nama }, reviewBody: r.teks, inLanguage: 'id', itemReviewed: { '@id': ORG } }));
+  // Ulasan: hanya bila CONFIG.reviewSchema = true DAN review punya angka 'bintang' (1-5). Google mewajibkan rating; jangan aktifkan untuk review tulisan sendiri di situs nyata.
+  const revs = C.reviewSchema ? REVIEWS.filter(r => r.bintang >= 1 && r.bintang <= 5) : [];
+  if (revs.length) business.review = revs.map(r => ({ '@type': 'Review', author: { '@type': 'Person', name: r.nama }, reviewBody: r.teks, reviewRating: { '@type': 'Rating', ratingValue: r.bintang, bestRating: 5, worstRating: 1 }, inLanguage: 'id', itemReviewed: { '@id': ORG } }));
   if (C.geo && typeof C.geo.lat === 'number') business.geo = { '@type': 'GeoCoordinates', latitude: C.geo.lat, longitude: C.geo.lng };
   if (C.founded) business.foundingDate = C.founded;
   const website = { '@type': 'WebSite', '@id': WEB, url: S + '/', name: C.name, alternateName: C.name + ' Florist', inLanguage: 'id-ID', publisher: { '@id': ORG } };
