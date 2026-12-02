@@ -1,6 +1,12 @@
 # Pengaturan hosting Netlify untuk https://sebuket.netlify.app
+# Setiap deploy, Netlify menjalankan generator SEO sehingga halaman statis,
+# sitemap.xml, robots.txt, dan llms.txt selalu sesuai data di script.js.
 [build]
   publish = "."
+  command = "node tools/build-seo.mjs"
+
+[build.environment]
+  NODE_VERSION = "20"
 
 # Alamat lama / tidak kanonik -> alamat kanonik
 [[redirects]]
@@ -14,14 +20,6 @@
   to = "/"
   status = 301
   force = true
-
-# SEMENTARA (Batch 1-2): semua alamat seperti /produk/f1/ dilayani oleh index.html,
-# lalu script.js menampilkan halaman yang sesuai. Dihapus di Batch 3 setelah
-# halaman statis tersedia.
-[[redirects]]
-  from = "/*"
-  to = "/index.html"
-  status = 200
 
 [[headers]]
   for = "/*"

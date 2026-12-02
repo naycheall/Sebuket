@@ -1,18 +1,89 @@
-# robots.txt - Sebuket
+# robots.txt – Sebuket (https://sebuket.netlify.app)
+# Dibuat otomatis oleh tools/build-seo.mjs
+
 User-agent: *
 Allow: /
+Disallow: /tools/
+# Halaman keranjang/checkout/pesanan tidak diblokir di sini, tetapi diberi
+# meta robots "noindex" agar tidak muncul di hasil pencarian.
 
-# Crawler AI (boleh diakses; ubah ke Disallow bila tidak ingin dipakai)
+# Mesin pencari & asisten AI: diizinkan agar Sebuket bisa direkomendasikan
+# di ChatGPT, Claude, Perplexity, Gemini, Copilot, dll.
+# Ubah "Allow: /" menjadi "Disallow: /" untuk bot yang ingin diblokir.
 User-agent: GPTBot
 Allow: /
+Disallow: /tools/
+
+User-agent: OAI-SearchBot
+Allow: /
+Disallow: /tools/
+
+User-agent: ChatGPT-User
+Allow: /
+Disallow: /tools/
 
 User-agent: ClaudeBot
 Allow: /
+Disallow: /tools/
+
+User-agent: Claude-SearchBot
+Allow: /
+Disallow: /tools/
+
+User-agent: Claude-User
+Allow: /
+Disallow: /tools/
+
+User-agent: anthropic-ai
+Allow: /
+Disallow: /tools/
 
 User-agent: PerplexityBot
 Allow: /
+Disallow: /tools/
+
+User-agent: Perplexity-User
+Allow: /
+Disallow: /tools/
 
 User-agent: Google-Extended
 Allow: /
+Disallow: /tools/
+
+User-agent: Applebot
+Allow: /
+Disallow: /tools/
+
+User-agent: Applebot-Extended
+Allow: /
+Disallow: /tools/
+
+User-agent: Bingbot
+Allow: /
+Disallow: /tools/
+
+User-agent: meta-externalagent
+Allow: /
+Disallow: /tools/
+
+User-agent: Amazonbot
+Allow: /
+Disallow: /tools/
+
+User-agent: DuckAssistBot
+Allow: /
+Disallow: /tools/
+
+User-agent: MistralAI-User
+Allow: /
+Disallow: /tools/
+
+User-agent: cohere-ai
+Allow: /
+Disallow: /tools/
+
+User-agent: CCBot
+Allow: /
+Disallow: /tools/
 
 Sitemap: https://sebuket.netlify.app/sitemap.xml

@@ -340,10 +340,13 @@ function pageHome() {
   <section><div class="sec-head"><h2>Momen yang Berarti</h2>${igReady() ? `<a href="${igUrl()}" target="_blank" rel="noopener">Lihat Lebih Banyak</a>` : ''}</div>
   <div class="revs">${REVIEWS.map(r => `<figure class="rev reveal"><div class="ph"><img loading="lazy" src="${r.foto}" data-fb="${art('#FFB5BD', '#8D9A2E', 2)}" alt="Foto review ${esc(r.nama)}"></div><figcaption><p>${esc(r.teks)}</p><small>${esc(r.nama)}</small></figcaption></figure>`).join('')}</div></section>
   <section><h2>Cara Pemesanan</h2><div class="steps">${STEPS.map((s, i) => `<div class="step reveal"><b>${i + 1}</b>${s}</div>`).join('')}</div></section>
-  <section><h2>Pertanyaan Populer</h2><div class="steps">${faqPrev}</div><br><a class="btn alt" href="/faq/">Lihat FAQ</a></section></div>
+  <section><h2>Pertanyaan Populer</h2><div class="steps">${faqPrev}</div><br><a class="btn alt" href="/faq/">Lihat FAQ</a></section>
+  <section class="about" aria-labelledby="aboutH"><h2 id="aboutH">Tentang Sebuket</h2>
+  <p><strong>Sebuket</strong> adalah toko buket bunga (florist) di ${esc(CONFIG.address)}, ${esc(CONFIG.region)}. Kami merangkai buket bunga segar, buket bunga artificial, buket uang, dan buket snack untuk wisuda, ulang tahun, anniversary, lamaran, maupun hadiah tanda terima kasih.</p>
+  <p>Harga buket mulai ${rp(Math.min(...PRODUCTS.flatMap(p => p.sizes.map(z => z.price))))} dengan pilihan ukuran S, M, dan L. Setiap pesanan bisa ditambah kartu ucapan gratis yang teksnya kamu atur sendiri. Pesanan bisa diambil langsung di toko atau dikirim ke wilayah ${esc(CONFIG.areaServed.join(' dan '))} dengan ongkir ${rp(CONFIG.shipping)}. Jam operasional ${esc(CONFIG.hours)}.</p></section></div>
   <footer><div class="in"><div><span class="logo">Sebuket</span><p>${CONFIG.tagline}</p></div>
-  <div><strong>Alamat</strong><br>${filled(CONFIG.address) ? `<a href="${CONFIG.maps}" target="_blank" rel="noopener">${esc(CONFIG.address)}</a>` : link(!!CONFIG.maps, CONFIG.maps, esc(CONFIG.address))}
-  <br><strong>Jam operasional</strong><br>${esc(CONFIG.hours)}</div>
+  <div><address style="font-style:normal"><strong>Alamat</strong><br>${filled(CONFIG.address) ? `<a href="${CONFIG.maps}" target="_blank" rel="noopener">${esc(CONFIG.address)}</a>` : link(!!CONFIG.maps, CONFIG.maps, esc(CONFIG.address))}
+  </address><strong>Jam operasional</strong><br>${esc(CONFIG.hours)}</div>
   <div><strong>Instagram</strong><br>${link(igReady(), igUrl(), esc(CONFIG.ig))}
   <br><strong>WhatsApp</strong><br>${link(waReady(), 'https://wa.me/' + CONFIG.wa, esc(CONFIG.wa))}</div></div></footer>`;
 }
