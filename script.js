@@ -13,7 +13,22 @@ const CONFIG = {
   igUrl: 'https://www.instagram.com/sebuket.florist?srtk=MWlqc3NiZHdrNTl4eA==',   // tautan Instagram lengkap
   address: 'Desa Kertosari, Kec. Geger, Kab. Madiun',
   maps: 'https://maps.app.goo.gl/iNXADcZZ51TuUvRU9?g_st=ac',
-  hours: '08.00 - 17.00 WIB'
+  hours: '08.00 - 17.00 WIB',
+  /* ---- Data SEO & GEO (dipakai Google, mesin AI, dan generator halaman statis) ---- */
+  site: 'https://sebuket.netlify.app',   // domain website TANPA garis miring di akhir. Ganti bila pakai domain sendiri, lalu jalankan: node tools/build-seo.mjs
+  city: 'Madiun',                        // kota utama (dipakai di judul & deskripsi halaman)
+  locality: 'Geger',                     // kecamatan
+  region: 'Jawa Timur',                  // provinsi
+  regionCode: 'ID-JI',                   // kode wilayah ISO 3166-2 (Jawa Timur)
+  postalCode: '63171',                   // kode pos Desa Kertosari, Kec. Geger, Kab. Madiun
+  geo: null,                             // titik peta, mis. { lat: -7.70, lng: 111.53 } (salin dari Google Maps). Biarkan null bila belum tahu
+  areaServed: ['Kecamatan Geger', 'Kabupaten Madiun', 'Kota Madiun'],   // wilayah layanan pengiriman
+  openDays: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],   // hari buka (hapus yang libur)
+  opens: '08:00', closes: '17:00',       // jam buka format 24 jam (samakan dengan "hours")
+  shipping: 15000,                       // ongkos kirim (Rp)
+  priceRange: 'Rp40.000 - Rp500.000',
+  founded: '',                           // tahun berdiri, mis. '2025' (opsional)
+  ogImage: 'video/hero-poster.jpeg'      // gambar pratinjau saat link dibagikan (WhatsApp, Facebook, X)
 };
 // Merapikan nomor WA otomatis: "0812-3456-7890" atau "+62 812 3456 7890" => "6281234567890"
 (function () {
@@ -29,10 +44,10 @@ const REVIEWS = [
   { foto: 'foto/review-4.jpeg', nama: 'Meira', teks: 'Suka banget sama buket artificial-nya. Dari jauh kelihatan kaya bunga asli karena detail kelopaknya halus dan warnanya soft. Cocok banget buat pajangan karena nggak perlu repot untuk dirawat.' }
 ];
 const CATEGORIES = [
-  { id: 'fresh', name: 'Fresh Flowers', desc: 'Bunga segar yang dirangkai hari itu juga.', c: ['#FFB5BD', '#B32F4E'] },
-  { id: 'artificial', name: 'Artificial Flowers', desc: 'Awet dikenang, cantik selamanya.', c: ['#F4F7CD', '#8D9A2E'] },
-  { id: 'money', name: 'Money Bouquet', desc: 'Hadiah istimewa dari lembar demi lembar.', c: ['#FFB5BD', '#8D9A2E'] },
-  { id: 'snack', name: 'Snack Bouquet', desc: 'Camilan favorit dalam rangkaian manis.', c: ['#F4F7CD', '#B32F4E'] }
+  { id: 'fresh', name: 'Fresh Flowers', seoName: 'Buket Bunga Segar (Fresh Flowers)', kw: 'buket bunga segar, buket bunga asli, buket mawar, buket wisuda', desc: 'Bunga segar yang dirangkai hari itu juga.', c: ['#FFB5BD', '#B32F4E'] },
+  { id: 'artificial', name: 'Artificial Flowers', seoName: 'Buket Bunga Artificial', kw: 'buket bunga artificial, buket bunga palsu, bunga satin, buket awet', desc: 'Awet dikenang, cantik selamanya.', c: ['#F4F7CD', '#8D9A2E'] },
+  { id: 'money', name: 'Money Bouquet', seoName: 'Buket Uang (Money Bouquet)', kw: 'buket uang, money bouquet, buket uang wisuda, buket uang ulang tahun', desc: 'Hadiah istimewa dari lembar demi lembar.', c: ['#FFB5BD', '#8D9A2E'] },
+  { id: 'snack', name: 'Snack Bouquet', seoName: 'Buket Snack (Snack Bouquet)', kw: 'buket snack, buket jajan, buket cokelat, snack bouquet', desc: 'Camilan favorit dalam rangkaian manis.', c: ['#F4F7CD', '#B32F4E'] }
 ];
 const FLOWER_PAL = { pink: ['#F4A6B0', '#D9606F', '#FBD3D8'], yellow: ['#F7E08A', '#E3B93C', '#FCF0BE'], coral: ['#F59A8B', '#D9553F', '#FAC9BF'] };
 /* KARTU UCAPAN (gratis): pelanggan memilih 1 dari 3 latar kartu atau "Tanpa kartu" (total 4 pilihan).
@@ -129,6 +144,105 @@ const FAQ = [
   ['Bagaimana cara melihat status dan riwayat pesanan?', 'Klik ikon Cek Pesanan berbentuk paket dengan kaca pembesar pada bagian navigasi. Kamu dapat melihat riwayat pesanan, status pesanan, detail pembayaran, dan bukti pemesanan.'],
 ];
 const STEPS = ['Pilih buket yang kamu suka.', 'Tentukan ukuran dan card yang diinginkan.', 'Masukkan ke keranjang atau Beli Langsung.', 'Checkout, pilih pembayaran, lalu pantau di Cek Pesanan.'];
+
+/* ---------- 1b) SEO & GEO ----------
+   seoFor() menghasilkan judul, deskripsi, URL kanonik, dan data terstruktur
+   (schema.org JSON-LD) untuk setiap halaman. Dipakai oleh router di browser
+   DAN oleh tools/build-seo.mjs untuk membuat halaman HTML statis yang bisa
+   dibaca Google serta crawler AI (ChatGPT, Claude, Perplexity, Gemini). */
+const SEO = (() => {
+  const C = CONFIG, S = C.site.replace(/\/+$/, '');
+  const idr = n => 'Rp' + Number(n).toLocaleString('id-ID');
+  const abs = p => /^https?:/.test(p) ? p : S + '/' + String(p).replace(/^\/+/, '');
+  const cat = id => CATEGORIES.find(c => c.id === id);
+  const prod = id => PRODUCTS.find(p => p.id === id);
+  const prices = p => p.sizes.map(z => z.price);
+  const inStock = p => p.sizes.some(z => z.stock > 0);
+  const clip = (t, n = 158) => t.length <= n ? t : t.slice(0, t.lastIndexOf(' ', n - 1)) + '…';
+  const U = p => S + (p === '/' ? '/' : p.replace(/\/?$/, '/'));   // URL kanonik selalu diakhiri '/' (perilaku Netlify untuk folder/index.html)
+  const ORG = S + '/#florist', WEB = S + '/#website';
+  const sameAs = [C.igUrl ? C.igUrl.split('?')[0] : '', C.maps.split('?')[0]].filter(Boolean);
+  const business = {
+    '@type': ['Florist', 'LocalBusiness'], '@id': ORG, name: C.name, alternateName: C.name + ' – ' + C.tagline,
+    slogan: C.tagline, url: S + '/', image: [abs(C.ogImage)],
+    description: `${C.name} adalah toko buket bunga di ${C.locality}, ${C.city}, ${C.region} yang merangkai buket bunga segar, buket bunga artificial, buket uang, dan buket snack untuk wisuda, ulang tahun, anniversary, dan momen spesial. Tersedia kartu ucapan gratis, ambil sendiri atau pengiriman.`,
+    telephone: '+' + C.wa, priceRange: C.priceRange, currenciesAccepted: 'IDR',
+    paymentAccepted: 'Transfer Bank (BCA, BNI, Mandiri), QRIS, Tunai',
+    address: Object.assign({ '@type': 'PostalAddress', streetAddress: C.address.split(',')[0].trim(), addressLocality: C.locality + ', ' + C.city, addressRegion: C.region, addressCountry: 'ID' }, C.postalCode ? { postalCode: C.postalCode } : {}),
+    hasMap: C.maps.split('?')[0], sameAs,
+    areaServed: C.areaServed.map(n => ({ '@type': 'AdministrativeArea', name: n })),
+    openingHoursSpecification: [{ '@type': 'OpeningHoursSpecification', dayOfWeek: C.openDays.map(d => 'https://schema.org/' + d), opens: C.opens, closes: C.closes }],
+    contactPoint: [{ '@type': 'ContactPoint', contactType: 'customer service', telephone: '+' + C.wa, url: 'https://wa.me/' + C.wa, availableLanguage: ['id', 'en'] }],
+    knowsAbout: ['buket bunga', 'buket bunga segar', 'buket bunga artificial', 'buket uang', 'buket snack', 'buket wisuda', 'hadiah ulang tahun', 'rangkaian bunga'],
+    hasOfferCatalog: { '@type': 'OfferCatalog', name: 'Katalog Buket ' + C.name, itemListElement: CATEGORIES.map(c => ({ '@type': 'OfferCatalog', name: c.seoName || c.name, url: U('/katalog/' + c.id) })) }
+  };
+  // ulasan pelanggan asli dari REVIEWS (tanpa angka bintang karena datanya tidak ada)
+  if (REVIEWS.length) business.review = REVIEWS.map(r => ({ '@type': 'Review', author: { '@type': 'Person', name: r.nama }, reviewBody: r.teks, inLanguage: 'id', itemReviewed: { '@id': ORG } }));
+  if (C.geo && typeof C.geo.lat === 'number') business.geo = { '@type': 'GeoCoordinates', latitude: C.geo.lat, longitude: C.geo.lng };
+  if (C.founded) business.foundingDate = C.founded;
+  const website = { '@type': 'WebSite', '@id': WEB, url: S + '/', name: C.name, alternateName: C.name + ' Florist', inLanguage: 'id-ID', publisher: { '@id': ORG } };
+  const crumbs = list => ({ '@type': 'BreadcrumbList', itemListElement: list.map(([name, path], i) => ({ '@type': 'ListItem', position: i + 1, name, item: U(path) })) });
+  const page = (path, name, desc, extra) => Object.assign({ '@type': 'WebPage', '@id': U(path) + '#webpage', url: U(path), name, description: desc, inLanguage: 'id-ID', isPartOf: { '@id': WEB }, about: { '@id': ORG } }, extra || {});
+  const productLD = p => {
+    const c = cat(p.cat), pr = prices(p), url = U('/produk/' + p.id);
+    return {
+      '@type': 'Product', '@id': url + '#product', name: 'Buket ' + p.name, url, sku: 'SBK-' + p.id.toUpperCase(), mpn: 'SBK-' + p.id.toUpperCase(),
+      image: p.photos.map(abs), description: `${p.desc} ${c ? c.seoName || c.name : ''} dengan ${p.flowers.toLowerCase()}, warna ${p.colors.join(' & ').toLowerCase()}. Estimasi pengerjaan ${p.est}.`,
+      brand: { '@type': 'Brand', name: C.name }, category: c ? c.seoName || c.name : p.cat, color: p.colors.join(', '), material: p.flowers,
+      additionalProperty: [{ '@type': 'PropertyValue', name: 'Ukuran tersedia', value: p.sizes.map(z => z.label).join(', ') }, { '@type': 'PropertyValue', name: 'Estimasi pengerjaan', value: p.est }, { '@type': 'PropertyValue', name: 'Kartu ucapan', value: 'Gratis' }],
+      offers: {
+        '@type': 'AggregateOffer', priceCurrency: 'IDR', lowPrice: Math.min(...pr), highPrice: Math.max(...pr), offerCount: p.sizes.length,
+        availability: inStock(p) ? 'https://schema.org/InStock' : 'https://schema.org/OutOfStock',
+        offers: p.sizes.map(z => ({
+          '@type': 'Offer', name: 'Ukuran ' + z.label, sku: 'SBK-' + p.id.toUpperCase() + '-' + z.label, price: z.price, priceCurrency: 'IDR', url,
+          availability: z.stock > 0 ? 'https://schema.org/InStock' : 'https://schema.org/OutOfStock', itemCondition: 'https://schema.org/NewCondition',
+          seller: { '@id': ORG }, areaServed: C.areaServed.join(', '),
+          shippingDetails: { '@type': 'OfferShippingDetails', shippingRate: { '@type': 'MonetaryAmount', value: C.shipping, currency: 'IDR' }, shippingDestination: { '@type': 'DefinedRegion', addressCountry: 'ID', addressRegion: C.regionCode.split('-')[1] } }
+        }))
+      }
+    };
+  };
+  const itemList = (name, items) => ({ '@type': 'ItemList', name, numberOfItems: items.length, itemListElement: items.map((p, i) => ({ '@type': 'ListItem', position: i + 1, url: U('/produk/' + p.id), name: 'Buket ' + p.name })) });
+  const base = (path, title, desc, schema, o = {}) => ({ path, url: U(path), title, desc: clip(desc), robots: o.robots || 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1', img: abs(o.img || C.ogImage), ogType: o.ogType || 'website',
+    schema: schema.length ? [business, website, ...schema.filter(x => x !== business && x !== website)] : [] });   // data toko ikut di setiap halaman agar @id saling terhubung
+  function seoFor(pg, arg) {
+    const where = `${C.city}, ${C.region}`;
+    if (pg === '' || pg === 'home') {
+      const t = `${C.name} – Toko Buket Bunga ${C.city} | Bunga Segar, Artificial, Uang & Snack`;
+      const d = `Pesan buket bunga di ${C.city}: bunga segar, artificial, buket uang, dan buket snack mulai ${idr(Math.min(...PRODUCTS.flatMap(prices)))}. Kartu ucapan gratis, ambil sendiri atau diantar. Cocok untuk wisuda & ulang tahun.`;
+      return base('/', t, d, [business, website, page('/', t, d, { '@type': ['WebPage', 'AboutPage'], mainEntity: { '@id': ORG }, primaryImageOfPage: abs(C.ogImage) }), itemList('Pilihan Buket ' + C.name, PRODUCTS.filter(inStock))]);
+    }
+    if (pg === 'katalog' && !arg) {
+      const t = `Katalog Buket Bunga ${C.city} – Segar, Artificial, Uang & Snack | ${C.name}`;
+      const d = `Lihat ${PRODUCTS.length} pilihan buket ${C.name} di ${C.city}: ${CATEGORIES.map(c => c.seoName || c.name).join(', ')}. Harga mulai ${idr(Math.min(...PRODUCTS.flatMap(prices)))}, pilih ukuran S, M, L.`;
+      return base('/katalog', t, d, [page('/katalog', t, d, { '@type': ['WebPage', 'CollectionPage'] }), crumbs([['Beranda', '/'], ['Katalog', '/katalog']]), itemList('Katalog ' + C.name, PRODUCTS)]);
+    }
+    if (pg === 'katalog') {
+      const c = cat(arg); if (!c) return seoFor('404');
+      const ps = PRODUCTS.filter(p => p.cat === c.id), pr = ps.flatMap(prices), path = '/katalog/' + c.id;
+      const t = `${c.seoName || c.name} ${C.city} – Mulai ${idr(Math.min(...pr))} | ${C.name}`;
+      const d = `${c.desc} ${ps.length} pilihan ${(c.seoName || c.name).toLowerCase()} di ${where}: ${ps.map(p => p.name).join(', ')}. Harga ${idr(Math.min(...pr))}–${idr(Math.max(...pr))}, kartu ucapan gratis.`;
+      return base(path, t, d, [page(path, t, d, { '@type': ['WebPage', 'CollectionPage'], keywords: c.kw || '' }), crumbs([['Beranda', '/'], ['Katalog', '/katalog'], [c.name, path]]), itemList(c.seoName || c.name, ps)], { img: `foto/kategori-${c.id}.jpeg` });
+    }
+    if (pg === 'produk') {
+      const p = prod(arg); if (!p) return seoFor('404');
+      const c = cat(p.cat) || { name: p.cat }, pr = prices(p), path = '/produk/' + p.id;
+      const t = `Buket ${p.name} – ${c.name} ${C.city} mulai ${idr(Math.min(...pr))} | ${C.name}`;
+      const d = `${p.desc} ${p.flowers}, warna ${p.colors.join('/').toLowerCase()}. Ukuran ${p.sizes.map(z => z.label + ' ' + idr(z.price)).join(', ')}. Estimasi ${p.est}. ${inStock(p) ? 'Pesan online di ' + C.name + ' ' + C.city + '.' : 'Stok sedang habis.'}`;
+      return base(path, t, d, [page(path, t, d, { '@type': ['WebPage', 'ItemPage'], mainEntity: { '@id': U(path) + '#product' } }), crumbs([['Beranda', '/'], ['Katalog', '/katalog'], [c.name, '/katalog/' + p.cat], [p.name, path]]), productLD(p)], { img: p.photos[0], ogType: 'product' });
+    }
+    if (pg === 'faq') {
+      const t = `FAQ Pemesanan Buket – Pembayaran, Pengiriman & Custom | ${C.name} ${C.city}`;
+      const d = `Jawaban seputar pesan buket di ${C.name} ${C.city}: buket custom, metode pembayaran (transfer, QRIS, tunai), ongkir ${idr(C.shipping)} atau ambil sendiri, dan cara cek status pesanan.`;
+      return base('/faq', t, d, [page('/faq', t, d, { '@type': ['WebPage', 'FAQPage'], mainEntity: FAQ.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) }), crumbs([['Beranda', '/'], ['FAQ', '/faq']])]);
+    }
+    const priv = { keranjang: 'Keranjang', checkout: 'Checkout', pesanan: 'Cek Pesanan', berhasil: 'Pesanan Berhasil' }[pg];
+    if (priv) return base('/' + pg, `${priv} | ${C.name}`, `${priv} – ${C.name}, toko buket bunga ${C.city}.`, [], { robots: 'noindex, follow' });
+    return base('/404', `Halaman Tidak Ditemukan | ${C.name}`, `Halaman tidak ditemukan. Lihat katalog buket ${C.name} ${C.city}.`, [], { robots: 'noindex, follow' });
+  }
+  return { seoFor, business, website, idr, abs, url: U, site: S };
+})();
+const seoFor = SEO.seoFor;
 
 /* ---------- 2) FUNGSI BANTU ---------- */
 const $ = (s, r = document) => r.querySelector(s);
@@ -867,6 +981,7 @@ function route() {
   else if (pg === '' || pg === 'home') { html = pageHome(); nav = 'home'; }
   else { html = pageNotFound(); nav = ''; found = false; }
   app.innerHTML = html;
+  applySEO(found ? seoFor(pg === 'home' ? '' : pg, arg) : seoFor('404'));
   if (['katalog', 'produk', 'keranjang', 'faq', 'checkout', 'pesanan'].includes(pg) && $('.wrap', app)) {
     $('.wrap', app).insertAdjacentHTML('afterbegin', '<button class="back" id="gback">← Kembali</button>');
     $('#gback').onclick = () => {
@@ -886,6 +1001,25 @@ function route() {
 }
 function pageNotFound() {
   return `<div class="wrap page"><div class="empty"><h1 class="pg-h">Halaman Tidak Ditemukan</h1><p>Maaf, halaman yang kamu cari tidak tersedia. Yuk, lihat koleksi buket Sebuket.</p><br><a class="btn" href="/katalog/">Lihat Katalog</a> <a class="btn alt" href="/">Ke Beranda</a></div></div>`;
+}
+/* Perbarui <title>, meta, canonical, Open Graph & JSON-LD setiap pindah halaman */
+function applySEO(m) {
+  document.title = m.title;
+  const meta = (attr, key, val) => {
+    let el = document.head.querySelector(`meta[${attr}="${key}"]`);
+    if (!el) { el = document.createElement('meta'); el.setAttribute(attr, key); document.head.appendChild(el); }
+    el.setAttribute('content', val);
+  };
+  meta('name', 'description', m.desc); meta('name', 'robots', m.robots);
+  meta('property', 'og:title', m.title); meta('property', 'og:description', m.desc);
+  meta('property', 'og:url', m.url); meta('property', 'og:image', m.img); meta('property', 'og:type', m.ogType);
+  meta('name', 'twitter:title', m.title); meta('name', 'twitter:description', m.desc); meta('name', 'twitter:image', m.img);
+  let c = document.head.querySelector('link[rel=canonical]');
+  if (!c) { c = document.createElement('link'); c.rel = 'canonical'; document.head.appendChild(c); }
+  c.href = m.url;
+  let ld = document.getElementById('ld-page');
+  if (!ld) { ld = document.createElement('script'); ld.type = 'application/ld+json'; ld.id = 'ld-page'; document.head.appendChild(ld); }
+  ld.textContent = m.schema.length ? JSON.stringify({ '@context': 'https://schema.org', '@graph': m.schema }) : '{}';
 }
 addEventListener('popstate', () => { jset(sessionStorage, 'sebuket_scroll_' + prevHash, window.__lastScroll || 0); route(); });
 addEventListener('hashchange', () => { if (location.hash.startsWith('#/')) route(); });
