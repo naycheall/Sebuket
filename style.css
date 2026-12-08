@@ -451,17 +451,14 @@ a.card{display:block;text-decoration:none;color:inherit}
 .collage .cb small{display:block;color:var(--olive);font-weight:700;font-size:.78rem;letter-spacing:.04em}
 .collage .cb h3{font-size:1.05rem;margin:.1rem 0;color:var(--ink)}.collage .cb .pr{margin:.2rem 0 0;font-weight:700;color:var(--rasp)}
 /* momen */
-.momen{overflow:hidden;padding:.5rem 0 1.5rem;margin-bottom:2rem}
-.mo-track{display:flex;width:max-content;animation:mo 55s linear infinite}
+.momen{overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-ms-overflow-style:none;cursor:grab;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;padding:.5rem 0 1.5rem;margin-bottom:2rem}
+.momen::-webkit-scrollbar{display:none}.momen.drag{cursor:grabbing;user-select:none}.momen img{-webkit-user-drag:none;user-select:none}
+.mo-track{display:flex;width:max-content}
 .mo-group{display:flex;gap:1rem;padding-right:1rem;flex:none}
 .mo{width:240px;flex:none;margin:0}.mo .ph{aspect-ratio:1/1;border-radius:var(--r)}
 .mo .stars{display:block;margin:.55rem 0 .15rem;color:var(--gold);font-size:1.15rem;letter-spacing:.14em;line-height:1}.mo .stars i{font-style:normal;opacity:.3}
 .mo p{font-size:.9rem;margin:.2rem 0;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;color:var(--ink)}
 .mo small{color:var(--rasp);font-weight:700}
-@keyframes mo{to{transform:translateX(-50%)}}
-.momen.hold .mo-track,.momen.stopped .mo-track{animation-play-state:paused}
-@media(hover:hover){.momen:hover .mo-track{animation-play-state:paused}}
-@media(prefers-reduced-motion:reduce){.momen{overflow-x:auto}}
 .mo-toggle{min-height:40px;padding:0 1.1rem;border-radius:99px;border:2px solid var(--pink);background:#fff;color:var(--rasp);font:700 .85rem 'Source Sans 3',sans-serif;cursor:pointer}
 .mo-toggle:hover{background:var(--pink)}
 #cara{scroll-margin-top:90px}
@@ -546,3 +543,32 @@ footer.ftr{margin-top:60px}
 #momen{margin-bottom:.3rem}.home #momen h2{margin-bottom:.3rem}.home #momen .sec-head{margin-bottom:.2rem}
 .momen{padding-top:.2rem;margin-bottom:1.5rem}
 .f-bottom{background:transparent;color:#fff;width:min(calc(1100px - 2rem),calc(100% - 2rem));max-width:none;margin:1.1rem auto 0;padding:.8rem 0 1rem;border-top:1px solid rgba(255,255,255,.4)}
+
+/* Slider "Tentang Kita": bisa digeser (sentuh/tarik) */
+.t-slider{touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
+.t-slider.drag{cursor:grabbing}
+.t-slider .sl{-webkit-user-drag:none;pointer-events:none}
+.t-slider:focus-visible{outline:3px solid var(--rasp);outline-offset:-3px}
+/* Halaman Cabang */
+.cabang{max-width:760px}
+.cabang .ht-h{font-family:'Cormorant Garamond',serif;font-weight:700;text-transform:none;letter-spacing:0;font-size:clamp(2.2rem,6vw,3.2rem);text-align:center;line-height:1.1;margin:0 0 .6rem;color:var(--ink)}
+.cabang .eyebrow,.cabang .ht-lead{text-align:center;display:block}
+.cabang .ht-lead{margin:0 auto 1.6rem;max-width:560px}
+.cbc-list{display:grid;gap:1.2rem}
+.cbc{background:#fff;border-radius:var(--r);box-shadow:var(--sh);padding:1.2rem}
+.cbc-head{display:flex;gap:.9rem;align-items:flex-start;margin-bottom:.9rem}
+.cbc-ic{flex:none;width:52px;height:52px;border-radius:50%;background:var(--pink);display:grid;place-items:center;font-size:1.5rem}
+.cbc h2{font-size:1.35rem;margin:0 0 .15rem;color:var(--rasp);text-align:left}
+.cbc p{margin:.1rem 0;color:var(--ink)}.cbc-j{font-weight:600}
+.cbc-map{position:relative;display:block;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:#EEF2E9;border:1px solid var(--pink)}
+.cbc-map img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s}
+a.cbc-map:hover img{transform:scale(1.04)}
+.cbc-badge{position:absolute;top:10px;left:10px;background:#fff;color:var(--ink);font-weight:700;font-size:.85rem;padding:.3rem .7rem;border-radius:8px;box-shadow:0 2px 8px rgba(0,0,0,.2)}
+.cbc-btn{margin-top:.9rem;width:100%}
+@media(min-width:700px){.cbc-btn{width:auto}}
+/* Footer: blok Cabang Utama */
+.f-cabang .fc-t{font-family:'Cormorant Garamond',serif;font-size:1.6rem;color:#fff;margin:0}
+.f-cabang .fc-line{display:block;width:56px;height:3px;border-radius:3px;background:var(--pink);margin:.35rem 0 .8rem}
+.f-cabang p{margin:.3rem 0}.f-cabang .fc-n{font-weight:700}
+.f-cabang .fc-l a{font-weight:700;text-decoration:underline;text-underline-offset:3px}
+@media(min-width:800px){footer.ftr .in{grid-template-columns:1.1fr .6fr 1.4fr 1fr}}
