@@ -457,7 +457,7 @@ a.card{display:block;text-decoration:none;color:inherit}
 .mo-group{display:flex;gap:1rem;padding-right:1rem;flex:none}
 .mo{width:240px;flex:none;margin:0}.mo .ph{aspect-ratio:1/1;border-radius:var(--r)}
 .mo .stars{display:block;margin:.55rem 0 .15rem;color:var(--gold);font-size:1.15rem;letter-spacing:.14em;line-height:1}.mo .stars i{font-style:normal;opacity:.3}
-.mo p{font-size:.9rem;margin:.2rem 0;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;color:var(--ink)}
+.mo p{font-size:.9rem;margin:.2rem 0;display:-webkit-box;-webkit-line-clamp:4;line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;color:var(--ink)}
 .mo small{color:var(--rasp);font-weight:700}
 .mo-toggle{min-height:40px;padding:0 1.1rem;border-radius:99px;border:2px solid var(--pink);background:#fff;color:var(--rasp);font:700 .85rem 'Source Sans 3',sans-serif;cursor:pointer}
 .mo-toggle:hover{background:var(--pink)}

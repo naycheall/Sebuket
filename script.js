@@ -413,7 +413,7 @@ function pageHome() {
   <p class="fc-j">🕘 ${esc(CONFIG.hours)} · Setiap Hari</p>
   <p class="fc-l">${cabangMap(CABANG[0]) ? `<a href="${esc(cabangMap(CABANG[0]))}" target="_blank" rel="noopener">Buka di Maps</a>` : ''}${CABANG.length > 1 ? `${cabangMap(CABANG[0]) ? ' · ' : ''}<a href="/cabang/">+${CABANG.length - 1} cabang lainnya</a>` : ''}</p></div>
   <div><strong>Instagram</strong><br>${link(igReady(), igUrl(), esc(CONFIG.ig))}
-  <br><strong>WhatsApp</strong><br>${link(waReady(), 'https://wa.me/' + CONFIG.wa, esc(CONFIG.wa))}</div></div>
+  <br><strong>WhatsApp</strong><br>${link(waReady(), 'https://wa.me/' + CONFIG.wa + '?text=' + encodeURIComponent('Halo Sebuket, saya ingin bertanya tentang buket'), esc(CONFIG.wa))}</div></div>
   <div class="f-bottom">© 2026 Sebuket. All rights reserved. Since 2022</div></footer>`;
 }
 /* Pencarian di Home: cocokkan nama, kategori, warna, bunga, dan deskripsi */
@@ -1269,7 +1269,7 @@ document.addEventListener('click', e => {   // tautan internal => pindah halaman
 $('#burger').onclick = () => { const o = $('#nav').classList.toggle('open'); $('#burger').setAttribute('aria-expanded', o); };
 // Tombol WhatsApp mengambang => buka WhatsApp toko (nomor dari CONFIG.wa)
 const waBtn = $('#waFloat');
-if (waReady()) waBtn.href = 'https://wa.me/' + CONFIG.wa;
+if (waReady()) waBtn.href = 'https://wa.me/' + CONFIG.wa + '?text=' + encodeURIComponent('Halo Sebuket, saya ingin bertanya tentang buket');
 else { waBtn.removeAttribute('target'); waBtn.onclick = e => { e.preventDefault(); toast('Nomor WhatsApp belum diisi di script.js'); }; }
 // Dropdown menu Katalog: daftar kategori dibuat dari CATEGORIES
 const hasSub = $('.has-sub');   // menu Katalog menutup setelah diklik, muncul lagi saat kursor datang kembali
