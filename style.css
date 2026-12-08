@@ -555,16 +555,19 @@ footer.ftr{margin-top:60px}
 .cabang .eyebrow,.cabang .ht-lead{text-align:center;display:block}
 .cabang .ht-lead{margin:0 auto 1.6rem;max-width:560px}
 .cbc-list{display:grid;gap:1.2rem}
-.cbc{background:#fff;border-radius:var(--r);box-shadow:var(--sh);padding:1.2rem}
+.cbc{background:#FFEEEE;border-radius:var(--r);box-shadow:var(--sh);padding:1.2rem}
 .cbc-head{display:flex;gap:.9rem;align-items:flex-start;margin-bottom:.9rem}
-.cbc-ic{flex:none;width:52px;height:52px;border-radius:50%;background:var(--pink);display:grid;place-items:center;font-size:1.5rem}
+.cbc-ic{flex:none;width:52px;height:52px;border-radius:50%;background:#fff;color:var(--rasp);display:grid;place-items:center}
+.cbc-ic svg{width:32px;height:32px}
+.cbc-bi{display:inline-flex;vertical-align:-3px;margin-right:.35rem}.cbc-bi svg{width:18px;height:18px}
 .cbc h2{font-size:1.35rem;margin:0 0 .15rem;color:var(--rasp);text-align:left}
 .cbc p{margin:.1rem 0;color:var(--ink)}.cbc-j{font-weight:600}
-.cbc-map{position:relative;display:block;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:#EEF2E9;border:1px solid var(--pink)}
+.cbc-map{position:relative;display:block;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:#EEF2E9;border:2px solid #fff}
 .cbc-map img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s}
 a.cbc-map:hover img{transform:scale(1.04)}
 .cbc-badge{position:absolute;top:10px;left:10px;background:#fff;color:var(--ink);font-weight:700;font-size:.85rem;padding:.3rem .7rem;border-radius:8px;box-shadow:0 2px 8px rgba(0,0,0,.2)}
 .cbc-btn{margin-top:.9rem;width:100%}
+.cbc .btn.alt{background:#fff}.cbc .btn.alt:hover{background:var(--pink)}
 @media(min-width:700px){.cbc-btn{width:auto}}
 /* Footer: blok Cabang Utama */
 .f-cabang .fc-t{font-family:'Cormorant Garamond',serif;font-size:1.6rem;color:#fff;margin:0}
@@ -572,3 +575,4 @@ a.cbc-map:hover img{transform:scale(1.04)}
 .f-cabang p{margin:.3rem 0}.f-cabang .fc-n{font-weight:700}
 .f-cabang .fc-l a{font-weight:700;text-decoration:underline;text-underline-offset:3px}
 @media(min-width:800px){footer.ftr .in{grid-template-columns:1.1fr .6fr 1.4fr 1fr}}
+.step strong{font-weight:400}

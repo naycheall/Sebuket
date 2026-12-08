@@ -41,10 +41,10 @@ const CONFIG = {
    - foto  : (opsional) tangkapan layar peta, mis. 'foto/cabang-2.jpeg'. Kosong = gambar peta ilustrasi otomatis
    - alamat, jam : opsional. Kosongkan bila belum ada, baris itu tidak ditampilkan */
 const CABANG = [
-  { id: 'utama', nama: 'Cabang Utama', alamat: CONFIG.address, jam: CONFIG.hours, maps: CONFIG.maps, foto: '' },
-  { id: 'kedua', nama: 'Cabang Kedua', alamat: '', jam: '', maps: 'https://maps.app.goo.gl/PYpehLhBzuysFJs5A', foto: '' },
-  { id: 'ketiga', nama: 'Cabang Ketiga', alamat: '', jam: '', maps: 'https://maps.app.goo.gl/R2WCQH78LiZrtFQdA?g_st=awb', foto: '' },
-  { id: 'keempat', nama: 'Cabang Keempat', alamat: '', jam: '', maps: 'https://maps.app.goo.gl/AW75X5r24svaTFTr8', foto: '' }
+  { id: 'utama', nama: 'Cabang Utama', alamat: CONFIG.address, jam: CONFIG.hours, maps: CONFIG.maps, foto: 'foto/cabang-1.jpeg' },
+  { id: 'kedua', nama: 'Cabang Kedua', alamat: 'Jl. Antasari, Desa Mantren, Kec. Karangrejo, Kab. Magetan', jam: '08.00 - 17.00', maps: 'https://maps.app.goo.gl/PYpehLhBzuysFJs5A', foto: 'foto/cabang-2.jpeg' },
+  { id: 'ketiga', nama: 'Cabang Ketiga', alamat: 'Jl. Bromo, Kel. Maospati, Kec. Maospati, Kab. Magetan', jam: '08.00 - 17.00', maps: 'https://maps.app.goo.gl/R2WCQH78LiZrtFQdA?g_st=awb', foto: 'foto/cabang-3.jpeg' },
+  { id: 'keempat', nama: 'Cabang Keempat', alamat: 'Jl. Raya Pingkuk, Dukuh Sanan, Kec. Bendo, Kab. Magetan', jam: '08.00 - 17.00', maps: 'https://maps.app.goo.gl/AW75X5r24svaTFTr8', foto: 'foto/cabang-4.jpeg' }
 ];
 const MARQUEE_TEXT = 'Sebuket ~ Satu Buket Satu Cerita';   // kalimat teks berjalan (ubah di sini & di index.html)
 /* REVIEW PELANGGAN: ganti foto, nama, dan teks review di sini (tambah/hapus baris sesuai kebutuhan) */
@@ -161,7 +161,7 @@ const PRODUCTS = [
 const FAQ = [
   ['Apakah menerima pesanan buket custom?', 'Iya, Sebuket menerima pesanan buket custom sesuai keinginan pelanggan. Untuk mendiskusikan desain, jenis bunga, warna, isi buket, atau detail lainnya, kamu bisa menghubungi kami melalui WhatsApp yang tersedia di website. Tim Sebuket akan membantu mendiskusikan pesananmu agar sesuai dengan yang kamu inginkan.'],
   ['Apa saja metode pembayaran yang tersedia?', 'Kami menyediakan metode pembayaran melalui transfer bank (BCA, BNI, dan Mandiri), QRIS, serta tunai saat pengambilan pesanan.'],
-  ['Berapa biaya pengiriman dan apakah bisa mengambil pesanan sendiri?', 'Kamu bisa memilih pengiriman dengan biaya Rp15.000 atau mengambil pesanan sendiri tanpa biaya pengiriman. Jika memilih pengiriman, alamat wajib diisi saat checkout.'],
+  ['Berapa biaya pengiriman dan apakah bisa mengambil pesanan sendiri?', 'Kamu bisa memilih pengiriman dengan biaya Rp15.000 atau mengambil pesanan sendiri di cabang terdekat tanpa biaya pengiriman. Jika memilih pengiriman, alamat wajib diisi saat checkout.'],
   ['Bagaimana cara melihat status dan riwayat pesanan?', 'Klik ikon Cek Pesanan berbentuk paket dengan kaca pembesar pada bagian navigasi. Kamu dapat melihat riwayat pesanan, status pesanan, detail pembayaran, dan bukti pemesanan.'],
 ];
 const FAQ_ICONS = [   // ikon kecil per pertanyaan FAQ (urut sesuai FAQ); sisanya memakai ikon tanda tanya
@@ -175,7 +175,7 @@ const HOWTO = [   // halaman Cara Pesan (/cara-pesan/)
   ['Pilih buket yang kamu suka', 'Buka Katalog atau pakai kolom pencarian di beranda. Tersedia buket bunga segar, bunga artificial, buket uang, dan buket snack.'],
   ['Tentukan ukuran dan kartu ucapan', 'Pilih ukuran dan warna yang diinginkan. Kartu ucapan gratis dan tulisannya bisa kamu isi sendiri.'],
   ['Masukkan ke keranjang atau Beli Langsung', 'Ingin beli beberapa buket sekaligus? Pakai keranjang. Ingin cepat? Pilih Beli Langsung.'],
-  ['Checkout: ambil sendiri atau diantar', 'Ambil sendiri gratis tanpa ongkir. Pengiriman Rp15.000 dan alamat wajib diisi saat checkout.'],
+  ['Checkout: ambil sendiri atau diantar', 'Pilih salah satu cabang terdekat. Ambil sendiri gratis tanpa dikenakan biaya, atau pilih pengiriman dengan biaya Rp15.000 dan isi alamat pengiriman dengan lengkap saat checkout.'],
   ['Pilih pembayaran', 'Transfer bank (BCA, BNI, Mandiri), QRIS, atau tunai saat pengambilan pesanan.'],
   ['Pantau pesananmu', 'Klik ikon Cek Pesanan (paket dengan kaca pembesar) di navigasi untuk melihat status, detail pembayaran, dan bukti pemesanan.']
 ];
@@ -310,6 +310,14 @@ const filled = v => v && !v.includes('[');
 const ICON = {
   eye: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg>',
   cart: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.7 13.4a2 2 0 0 0 2 1.6h9.7a2 2 0 0 0 2-1.6L23 6H6"/></svg>',
+  /* ikon cabang bertema florist: buket, tulip, mawar, bunga daisy (berurutan untuk cabang 1-4) */
+  florist: [
+    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5.8" r="2.6"/><circle cx="7" cy="9.3" r="2.2"/><circle cx="17" cy="9.3" r="2.2"/><path d="M5.3 12.8 12 21.5l6.7-8.7"/><path d="M8.6 16h6.8"/></svg>',
+    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5c-2.6 1.6-3.8 4.2-3.2 7 1 .9 2.1 1.2 3.2 1.2s2.2-.3 3.2-1.2c.6-2.8-.6-5.4-3.2-7z"/><path d="M12 10.7V21.5"/><path d="M12 18c-3.2 0-5.2-2-5.2-5 3.2 0 5.2 2 5.2 5z"/><path d="M12 15.5c2.6 0 4.6-1.5 4.6-4.2-2.6 0-4.6 1.5-4.6 4.2z"/></svg>',
+    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c3.2 0 5.3 2.1 5.3 4.8 0 3-2.5 5.2-5.3 5.2s-5.3-2.2-5.3-5C6.7 5.1 8.8 3 12 3z"/><path d="M9.3 8.2c.7-1.8 3.8-2 4.5 0 .6 1.8-1.6 3-3 2.2"/><path d="M12 13v8.5"/><path d="M12 18.2c2.9 0 4.8-1.6 5-4.2-2.9 0-4.8 1.6-5 4.2z"/></svg>',
+    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="1.8"/>' + [0, 60, 120, 180, 240, 300].map(r => `<ellipse cx="12" cy="3.9" rx="1.7" ry="2.3" transform="rotate(${r} 12 8)"/>`).join('') + '<path d="M12 13.6v7.9"/><path d="M12 18.4c-2.7 0-4.4-1.4-4.6-3.8 2.7 0 4.4 1.4 4.6 3.8z"/></svg>'
+  ],
+  nav: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11 21 3l-8 18-2-8z"/></svg>',
   flower: '<svg viewBox="0 0 100 100"><g transform="translate(50 50)" fill="#FFB3C6">' + [0, 72, 144, 216, 288].map(r => `<ellipse cy="-20" rx="11" ry="20" transform="rotate(${r})"/>`).join('') + '<circle r="9" fill="#FFFFFF"/></g></svg>'
 };
 function toast(msg) {
@@ -560,9 +568,9 @@ function pageCabang() {
   const card = (c, i) => {
     const m = cabangMap(c), img = c.foto || mapArt(i), alt = `Peta ${esc(c.nama)} ${esc(CONFIG.name)}`;
     const pic = `<img loading="lazy" src="${esc(img)}" data-fb="${mapArt(i)}" alt="${alt}"><span class="cbc-badge">Maps ↗</span>`;
-    return `<article class="cbc reveal"><div class="cbc-head"><span class="cbc-ic" aria-hidden="true">${i === 0 ? '🏠' : '📍'}</span><div><h2>${esc(c.nama)}</h2>${c.alamat ? `<p class="cbc-a">${esc(c.alamat)}</p>` : ''}${c.jam ? `<p class="cbc-j">🕘 ${esc(c.jam)}</p>` : ''}</div></div>
+    return `<article class="cbc reveal"><div class="cbc-head"><span class="cbc-ic" aria-hidden="true">${ICON.florist[i % ICON.florist.length]}</span><div><h2>${esc(c.nama)}</h2>${c.alamat ? `<p class="cbc-a">${esc(c.alamat)}</p>` : ''}${c.jam ? `<p class="cbc-j">🕘 ${esc(c.jam)}</p>` : ''}</div></div>
     ${m ? `<a class="cbc-map" href="${esc(m)}" target="_blank" rel="noopener" aria-label="Buka ${esc(c.nama)} di Google Maps">${pic}</a>` : `<div class="cbc-map">${pic}</div>`}
-    ${m ? `<a class="btn alt cbc-btn" href="${esc(m)}" target="_blank" rel="noopener">📍 Buka di Google Maps</a>` : ''}</article>`;
+    ${m ? `<a class="btn alt cbc-btn" href="${esc(m)}" target="_blank" rel="noopener"><span class="cbc-bi" aria-hidden="true">${ICON.nav}</span> Buka di Google Maps</a>` : ''}</article>`;
   };
   return `<div class="wrap page home cabang"><span class="eyebrow">Lokasi Kami</span><h1 class="ht-h">Cabang <em>${esc(CONFIG.name)}</em></h1>
   <p class="ht-lead">Ada ${CABANG.length} lokasi untuk pesan dan ambil buket. Klik gambar peta untuk langsung membuka Google Maps.</p>
