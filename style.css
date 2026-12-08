@@ -83,6 +83,10 @@ select{width:auto}
 .detail{display:grid;gap:1.2rem}
 @media(min-width:800px){.detail{grid-template-columns:1fr 1fr;gap:2rem}}
 .main-ph{aspect-ratio:1/1;border-radius:var(--r);object-fit:cover;width:100%;background:var(--lime)}
+.gal{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;border-radius:var(--r);cursor:grab}
+.detail>div{min-width:0}
+.gal::-webkit-scrollbar{display:none}.gal.drag{scroll-snap-type:none;cursor:grabbing}
+.gal .main-ph{flex:0 0 100%;min-width:0;scroll-snap-align:start;scroll-snap-stop:always;user-select:none}
 .thumbs{display:flex;gap:.6rem;margin-top:.6rem}
 .thumbs button{width:72px;height:72px;padding:0;border:3px solid transparent;border-radius:12px;overflow:hidden;cursor:pointer;background:none}
 .thumbs button.on{border-color:var(--rasp)}.thumbs img{width:100%;height:100%;object-fit:cover}
@@ -570,8 +574,7 @@ a.cbc-map:hover img{transform:scale(1.04)}
 .cbc .btn.alt{background:#fff}.cbc .btn.alt:hover{background:var(--pink)}
 @media(min-width:700px){.cbc-btn{width:auto}}
 /* Footer: blok Cabang Utama */
-.f-cabang .fc-t{font-family:'Cormorant Garamond',serif;font-size:1.6rem;color:#fff;margin:0}
-.f-cabang .fc-line{display:block;width:56px;height:3px;border-radius:3px;background:var(--pink);margin:.35rem 0 .8rem}
+.f-cabang .fc-t{font-family:'Cormorant Garamond',serif;font-size:1.6rem;color:#fff;width:fit-content;margin:0 0 .8rem;padding-bottom:.35rem;border-bottom:3px solid var(--pink)}
 .f-cabang p{margin:.3rem 0}.f-cabang .fc-n{font-weight:700}
 .f-cabang .fc-l a{font-weight:700;text-decoration:underline;text-underline-offset:3px}
 @media(min-width:800px){footer.ftr .in{grid-template-columns:1.1fr .6fr 1.4fr 1fr}}

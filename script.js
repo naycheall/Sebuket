@@ -41,7 +41,7 @@ const CONFIG = {
    - foto  : (opsional) tangkapan layar peta, mis. 'foto/cabang-2.jpeg'. Kosong = gambar peta ilustrasi otomatis
    - alamat, jam : opsional. Kosongkan bila belum ada, baris itu tidak ditampilkan */
 const CABANG = [
-  { id: 'utama', nama: 'Cabang Utama', alamat: CONFIG.address, jam: CONFIG.hours, maps: CONFIG.maps, foto: 'foto/cabang-1.jpeg' },
+  { id: 'utama', nama: 'Toko Utama', alamat: CONFIG.address, jam: CONFIG.hours, maps: CONFIG.maps, foto: 'foto/cabang-1.jpeg' },
   { id: 'kedua', nama: 'Cabang Kedua', alamat: 'Jl. Antasari, Desa Mantren, Kec. Karangrejo, Kab. Magetan', jam: '08.00 - 17.00', maps: 'https://maps.app.goo.gl/PYpehLhBzuysFJs5A', foto: 'foto/cabang-2.jpeg' },
   { id: 'ketiga', nama: 'Cabang Ketiga', alamat: 'Jl. Bromo, Kel. Maospati, Kec. Maospati, Kab. Magetan', jam: '08.00 - 17.00', maps: 'https://maps.app.goo.gl/R2WCQH78LiZrtFQdA?g_st=awb', foto: 'foto/cabang-3.jpeg' },
   { id: 'keempat', nama: 'Cabang Keempat', alamat: 'Jl. Raya Pingkuk, Dukuh Sanan, Kec. Bendo, Kab. Magetan', jam: '08.00 - 17.00', maps: 'https://maps.app.goo.gl/AW75X5r24svaTFTr8', foto: 'foto/cabang-4.jpeg' }
@@ -61,7 +61,7 @@ const REVIEWS = [   // 8 momen. foto: foto/review-1.jpeg ... foto/review-8.jpeg.
 /* TENTANG KITA (Home): 4 foto slide otomatis => foto/tentang-1.jpeg ... foto/tentang-4.jpeg (disarankan 800 x 1000 px, rasio 4:5) */
 const TENTANG_FOTO = [1, 2, 3, 4].map(n => `foto/tentang-${n}.jpeg`);
 const TENTANG_TEKS = [
-  'Sebuket lahir pada 2022 dari satu keyakinan sederhana: setiap buket punya cerita. Kami adalah toko buket bunga di Geger, Madiun, yang merangkai bunga segar, bunga artificial, buket uang, dan buket snack dengan tangan dan hati.',
+  'Sebuket lahir pada 2022 dari satu keyakinan sederhana: setiap buket punya cerita. Kami adalah toko buket bunga yang berpusat di Geger, Madiun, dan kini memiliki beberapa cabang. Kami merangkai bunga segar, bunga artificial, buket uang, dan buket snack dengan tangan sendiri dan sepenuh hati.',
   'Dari wisuda, ulang tahun, anniversary, sampai ucapan terima kasih, kami ingin hadiahmu terasa hangat dan personal. Pilih ukuran, warna, dan isi sesukamu, lalu tambahkan kartu ucapan gratis yang kamu tulis sendiri.'
 ];
 const CATEGORIES = [
@@ -179,7 +179,6 @@ const HOWTO = [   // halaman Cara Pesan (/cara-pesan/)
   ['Pilih pembayaran', 'Transfer bank (BCA, BNI, Mandiri), QRIS, atau tunai saat pengambilan pesanan.'],
   ['Pantau pesananmu', 'Klik ikon Cek Pesanan (paket dengan kaca pembesar) di navigasi untuk melihat status, detail pembayaran, dan bukti pemesanan.']
 ];
-const TENTANG_MAPS = 'https://www.google.com/maps/@-7.674727,111.5395544,86a,75y,207.23h,81.81t/data=!3m7!1e1!3m5!1sJE7eLraEklDno6l9N9Ob9w!2e0!6shttps:%2F%2Fstreetviewpixels-pa.clients6.google.com%2Fv1%2Fthumbnail%3Fcb_client%3Dmaps_sv.tactile%26w%3D900%26h%3D600%26pitch%3D8.189999999999998%26panoid%3DJE7eLraEklDno6l9N9Ob9w%26yaw%3D207.23!7i16384!8i8192?entry=ttu&g_ep=EgoyMDI2MTIwMS4wIKXMDSoASAFQAw%3D%3D';   // tautan alamat di bagian Tentang Kita
 const STEPS = ['Pilih buket yang kamu suka.', 'Tentukan ukuran dan card yang diinginkan.', 'Masukkan ke keranjang atau Beli Langsung.', 'Checkout, pilih pembayaran, lalu pantau di Cek Pesanan.'];
 
 /* ---------- 1b) SEO & GEO ----------
@@ -281,7 +280,7 @@ const SEO = (() => {
     }
     if (pg === 'cabang') {
       const t = `Cabang ${C.name} – Lokasi Toko Buket Bunga di ${C.city}`;
-      const d = `Daftar cabang ${C.name}: ${CABANG.length} lokasi toko buket bunga. Lihat peta dan buka langsung di Google Maps. Cabang utama di ${C.address}, ${C.region}.`;
+      const d = `Daftar cabang ${C.name}: ${CABANG.length} lokasi toko buket bunga. Lihat peta dan buka langsung di Google Maps. Toko utama di ${C.address}, ${C.region}.`;
       return base('/cabang', t, d, [page('/cabang', t, d, { '@type': 'WebPage' }), crumbs([['Beranda', '/'], ['Cabang', '/cabang']])]);
     }
     const priv = { keranjang: 'Keranjang', checkout: 'Checkout', pesanan: 'Cek Pesanan', berhasil: 'Pesanan Berhasil' }[pg];
@@ -399,7 +398,7 @@ function pageHome() {
   <div class="qchips"><span>Populer:</span>${chips}</div><div id="hRes" class="hres" hidden aria-live="polite"></div></section>
   <section id="kategori"><span class="eyebrow">Pilih Gaya</span><h2>Kategori <em>Unggulan</em></h2><div class="tiles">${CATEGORIES.map(c => `<a class="tile reveal" href="/katalog/${c.id}/"><span class="tile-ic"><img ${catImg(c)} alt=""></span><span>${c.name}</span></a>`).join('')}</div></section>
   <section id="tentang" class="tentang" aria-labelledby="tentangH"><div class="t-box t-slider" id="tSlider" aria-roledescription="carousel" aria-label="Foto Sebuket (geser untuk melihat foto lain)">${slides}<div class="dots">${dots}</div></div>
-  <div class="t-box t-text"><span class="eyebrow">Kisah Kami</span><h2 id="tentangH">Tentang <em>Kita</em></h2>${TENTANG_TEKS.map(t => `<p>${esc(t)}</p>`).join('')}<p class="t-meta">Since 2022 · <a class="t-addr" href="${esc(TENTANG_MAPS)}" target="_blank" rel="noopener" title="Buka di Google Maps">${esc(CONFIG.address)}, ${esc(CONFIG.region)}</a></p><a class="btn" href="/katalog/">Lihat Katalog</a></div></section>
+  <div class="t-box t-text"><span class="eyebrow">Kisah Kami</span><h2 id="tentangH">Tentang <em>Kita</em></h2>${TENTANG_TEKS.map(t => `<p>${esc(t)}</p>`).join('')}<p class="t-meta">Since 2022 · <a class="t-addr" href="${esc(cabangMap(CABANG[0]))}" target="_blank" rel="noopener">Toko Utama</a> · <a class="t-addr" href="/cabang/">+${CABANG.length - 1} cabang lainnya</a></p><a class="btn" href="/katalog/">Lihat Katalog</a></div></section>
   <section id="pilihan"><span class="eyebrow">Kreasi Favorit</span><h2>Pilihan <em>Buket</em></h2><div class="collage">${grid}</div><p class="all"><a href="/katalog/">Lihat semua produk →</a></p></section>
   <section id="momen"><div class="sec-head"><span class="eyebrow">Cerita Bahagia</span><h2>Momen yang <em>Berarti</em></h2>${igReady() ? `<a href="${igUrl()}" target="_blank" rel="noopener">Lihat Lebih Banyak</a>` : ''}</div></section></div>
   <div class="momen" id="momenRow" aria-label="Momen yang berarti"><div class="mo-track"><div class="mo-group">${mom}</div><div class="mo-group" aria-hidden="true">${mom}</div><div class="mo-group" aria-hidden="true">${mom}</div></div></div>
@@ -408,10 +407,10 @@ function pageHome() {
 <section class="cta"><div class="cta-in"><h2>Ingin buket <em>custom</em>?</h2><p>Ceritakan momen, warna, dan budget-mu. Kami rangkai khusus untukmu.</p><a class="btn sun" href="${wa('Halo Sebuket, saya ingin pesan buket custom')}" target="_blank" rel="noopener">Chat via WhatsApp</a></div></section></div>
   <footer class="ftr"><div class="in"><div><span class="logo">Sebuket</span><p>${CONFIG.tagline}</p></div>
   <nav class="f-nav" aria-label="Menu footer"><strong>Menu</strong><a href="/">Home</a><a href="/katalog/">Katalog</a><a href="/cara-pesan/">Cara Pesan</a><a href="/cabang/">Cabang</a><a href="/faq/">FAQ</a></nav>
-  <div class="f-cabang"><h3 class="fc-t">${esc(CABANG[0].nama)}</h3><span class="fc-line" aria-hidden="true"></span>
+  <div class="f-cabang"><h3 class="fc-t">${esc(CABANG[0].nama)}</h3>
   <p class="fc-n">${esc(CONFIG.name)}</p><address style="font-style:normal">${filled(CONFIG.address) ? `<p class="fc-a">${esc(CONFIG.address)}</p>` : ''}</address>
   <p class="fc-j">🕘 ${esc(CONFIG.hours)} · Setiap Hari</p>
-  <p class="fc-l">${cabangMap(CABANG[0]) ? `<a href="${esc(cabangMap(CABANG[0]))}" target="_blank" rel="noopener">Buka di Maps</a>` : ''}${CABANG.length > 1 ? `${cabangMap(CABANG[0]) ? ' · ' : ''}<a href="/cabang/">+${CABANG.length - 1} cabang lainnya</a>` : ''}</p></div>
+  <p class="fc-l">${cabangMap(CABANG[0]) ? `<a href="${esc(cabangMap(CABANG[0]))}" target="_blank" rel="noopener">Toko Utama</a>` : ''}${CABANG.length > 1 ? `${cabangMap(CABANG[0]) ? ' · ' : ''}<a href="/cabang/">+${CABANG.length - 1} cabang lainnya</a>` : ''}</p></div>
   <div><strong>Instagram</strong><br>${link(igReady(), igUrl(), esc(CONFIG.ig))}
   <br><strong>WhatsApp</strong><br>${link(waReady(), 'https://wa.me/' + CONFIG.wa + '?text=' + encodeURIComponent('Halo Sebuket, saya ingin bertanya tentang buket'), esc(CONFIG.wa))}</div></div>
   <div class="f-bottom">© 2026 Sebuket. All rights reserved. Since 2022</div></footer>`;
@@ -628,6 +627,24 @@ function pageCategory(catId) {
   <div class="grid" id="list"></div>
   <p style="margin-top:1.2rem">Kategori lain: ${CATEGORIES.filter(c => c.id !== catId).map(c => `<a href="/katalog/${c.id}/" style="color:var(--rasp);font-weight:700">${c.name}</a>`).join(' · ')}</p></div>`;
 }
+/* Galeri produk: geser kiri/kanan (sentuh di HP, tarik mouse di laptop), tidak jalan otomatis */
+function initGaleri() {
+  const gal = $('#gal'), btns = $$('.thumbs button'); if (!gal) return;
+  const now = () => Math.round(gal.scrollLeft / (gal.clientWidth || 1));
+  const to = i => gal.scrollTo({ left: Math.max(0, Math.min(btns.length - 1, i)) * gal.clientWidth, behavior: 'smooth' });
+  gal.addEventListener('scroll', () => btns.forEach((b, j) => b.classList.toggle('on', j === now())), { passive: true });
+  $('.thumbs').onclick = e => { const b = e.target.closest('button'); if (b) to(+b.dataset.i); };
+  gal.addEventListener('keydown', e => { if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') { e.preventDefault(); to(now() + (e.key === 'ArrowRight' ? 1 : -1)); } });
+  let x0 = null, from = 0, start = 0;   // tarik dengan mouse; sentuhan sudah ditangani browser
+  gal.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse' || e.button !== 0) return; x0 = e.clientX; from = gal.scrollLeft; start = now(); gal.setPointerCapture(e.pointerId); gal.classList.add('drag'); });
+  gal.addEventListener('pointermove', e => { if (x0 !== null) gal.scrollLeft = from - (e.clientX - x0); });
+  const end = e => {
+    if (x0 === null) return;
+    const dx = e.clientX - x0; x0 = null; gal.classList.remove('drag');
+    to(Math.abs(dx) > 40 ? start + (dx < 0 ? 1 : -1) : start);
+  };
+  gal.addEventListener('pointerup', end); gal.addEventListener('pointercancel', end);
+}
 /* Detail produk */
 function pageDetail(id) {
   const p = getP(id);
@@ -654,7 +671,7 @@ function pageDetail(id) {
     $('#qtym').onclick = () => { if (S.qty > 1) { S.qty--; upd(); } };
     $('#qtyp').onclick = () => { S.qty++; upd(); };
     $('#sizes').onclick = e => { const b = e.target.closest('.chip'); if (b && !b.disabled) { S.size = b.dataset.s; upd(); } };
-    $('.thumbs').onclick = e => { const b = e.target.closest('button'); if (!b) return; $('#mainph').src = p.photos[+b.dataset.i]; $$('.thumbs button').forEach(x => x.classList.toggle('on', x === b)); };
+    initGaleri();
     $('#ctpls').onclick = e => { const b = e.target.closest('.ctpl'); if (b) { S.card = +b.dataset.t; S.sel = null; upd(); } };   // teks & posisi tetap terjaga saat ganti latar
     const g = $('#gcard');   // mengetik langsung di kartu
     g.addEventListener('input', e => {
@@ -756,7 +773,7 @@ function pageDetail(id) {
     };
     upd();
   });
-  return `<div class="wrap page"><div class="detail"><div><img class="main-ph" id="mainph" src="${p.photos[0]}" alt="${esc(p.name)}">
+  return `<div class="wrap page"><div class="detail"><div><div class="gal" id="gal" tabindex="0" aria-label="Foto produk, geser kiri atau kanan">${p.photos.map((ph, i) => `<img class="main-ph" src="${ph}" alt="${esc(p.name)} – foto ${i + 1}" draggable="false">`).join('')}</div>
   <div class="thumbs">${p.photos.map((ph, i) => `<button data-i="${i}" class="${i ? '' : 'on'}" aria-label="Foto ${i + 1}"><img src="${ph}" alt=""></button>`).join('')}</div></div>
   <div class="info"><nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Beranda</a></li><li><a href="/katalog/">Katalog</a></li><li><a href="/katalog/${p.cat}/">${esc(catName(p.cat))}</a></li></ol></nav><h1>${esc(p.name)} ${soldOut(p) ? '<span class="tag" style="position:static">Sold Out</span>' : ''}</h1>
   <div class="price" id="price"></div><div id="stock" class="warn" style="color:var(--olive)"></div>
