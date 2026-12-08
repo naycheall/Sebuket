@@ -410,7 +410,7 @@ function pageHome() {
   <div class="f-cabang"><h3 class="fc-t">${esc(CABANG[0].nama)}</h3>
   <p class="fc-n">${esc(CONFIG.name)}</p><address style="font-style:normal">${filled(CONFIG.address) ? `<p class="fc-a">${esc(CONFIG.address)}</p>` : ''}</address>
   <p class="fc-j">🕘 ${esc(CONFIG.hours)} · Setiap Hari</p>
-  <p class="fc-l">${cabangMap(CABANG[0]) ? `<a href="${esc(cabangMap(CABANG[0]))}" target="_blank" rel="noopener">Toko Utama</a>` : ''}${CABANG.length > 1 ? `${cabangMap(CABANG[0]) ? ' · ' : ''}<a href="/cabang/">+${CABANG.length - 1} cabang lainnya</a>` : ''}</p></div>
+  <p class="fc-l">${cabangMap(CABANG[0]) ? `<a href="${esc(cabangMap(CABANG[0]))}" target="_blank" rel="noopener">Buka di Maps</a>` : ''}${CABANG.length > 1 ? `${cabangMap(CABANG[0]) ? ' · ' : ''}<a href="/cabang/">+${CABANG.length - 1} cabang lainnya</a>` : ''}</p></div>
   <div><strong>Instagram</strong><br>${link(igReady(), igUrl(), esc(CONFIG.ig))}
   <br><strong>WhatsApp</strong><br>${link(waReady(), 'https://wa.me/' + CONFIG.wa + '?text=' + encodeURIComponent('Halo Sebuket, saya ingin bertanya tentang buket'), esc(CONFIG.wa))}</div></div>
   <div class="f-bottom">© 2026 Sebuket. All rights reserved. Since 2022</div></footer>`;
