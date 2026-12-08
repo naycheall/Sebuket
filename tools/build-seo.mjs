@@ -29,8 +29,8 @@ const write = (f, s) => { const p = path.join(ROOT, f); fs.mkdirSync(path.dirnam
 const src = read('script.js');
 const cut = src.indexOf('/* ---------- 2) FUNGSI BANTU');
 if (cut < 0) throw new Error('Penanda "2) FUNGSI BANTU" tidak ditemukan di script.js');
-const D = vm.runInNewContext(src.slice(0, cut) + ';({CONFIG,CATEGORIES,PRODUCTS,FAQ,STEPS,REVIEWS,SEO})', {});
-const { CONFIG: C, CATEGORIES, PRODUCTS, FAQ, STEPS, SEO } = D;
+const D = vm.runInNewContext(src.slice(0, cut) + ';({CONFIG,CATEGORIES,PRODUCTS,FAQ,STEPS,HOWTO,REVIEWS,SEO})', {});
+const { CONFIG: C, CATEGORIES, PRODUCTS, FAQ, STEPS, HOWTO, SEO } = D;
 const S = SEO.site, idr = SEO.idr, abs = SEO.abs;
 const TODAY = new Date().toISOString().slice(0, 10);
 
@@ -130,6 +130,11 @@ page('faq/index.html', SEO.seoFor('faq'), body(`
 ${crumbs([['Beranda', '/'], ['FAQ', '/faq']])}
 <h1 class="pg-h">FAQ – Pertanyaan Umum</h1>${FAQ.map(([q, a]) => `<section class="faq-item open"><h2 class="faq-q">${esc(q)}</h2><div style="padding:0 1rem 1rem"><p>${esc(a)}</p></div></section>`).join('')}`));
 
+// Cara Pesan
+page('cara-pesan/index.html', SEO.seoFor('cara-pesan'), body(`
+${crumbs([['Beranda', '/'], ['Cara Pesan', '/cara-pesan']])}
+<h1 class="pg-h">Cara Pemesanan Buket</h1><ol>${HOWTO.map(([t, d]) => `<li><h2>${esc(t)}</h2><p>${esc(d)}</p></li>`).join('')}</ol><p><a href="/katalog/">Lihat katalog</a></p>`));
+
 // Halaman pribadi (noindex) – agar URL tetap bisa dibuka di hosting statis
 for (const pg of ['keranjang', 'checkout', 'pesanan', 'berhasil']) page(`${pg}/index.html`, SEO.seoFor(pg), body('<p>Memuat…</p>', false));
 page('404.html', SEO.seoFor('404'), body(`<div class="empty"><h1 class="pg-h">Halaman Tidak Ditemukan</h1><p>Maaf, halaman ini tidak tersedia.</p><br><a class="btn" href="/katalog/">Lihat Katalog</a> <a class="btn alt" href="/">Ke Beranda</a></div>`, false));
@@ -140,6 +145,7 @@ const urls = [
   { loc: '/katalog', pri: '0.9', freq: 'weekly', img: [] },
   ...CATEGORIES.map(c => ({ loc: '/katalog/' + c.id, pri: '0.8', freq: 'weekly', img: [`foto/kategori-${c.id}.jpeg`] })),
   ...PRODUCTS.map(p => ({ loc: '/produk/' + p.id, pri: inStock(p) ? '0.8' : '0.5', freq: 'weekly', img: p.photos })),
+  { loc: '/cara-pesan', pri: '0.6', freq: 'monthly', img: [] },
   { loc: '/faq', pri: '0.6', freq: 'monthly', img: [] }
 ];
 write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>

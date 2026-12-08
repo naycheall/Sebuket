@@ -38,19 +38,29 @@ const CONFIG = {
 })();
 const MARQUEE_TEXT = 'Sebuket ~ Satu Buket Satu Cerita';   // kalimat teks berjalan (ubah di sini & di index.html)
 /* REVIEW PELANGGAN: ganti foto, nama, dan teks review di sini (tambah/hapus baris sesuai kebutuhan) */
-const REVIEWS = [
-  { foto: 'foto/review-1.jpeg', nama: 'Zendaya', teks: 'Buket uangnya cantik banget. Sangat direkomendasikan buat yang masih ragu beli.' },
-  { foto: 'foto/review-2.jpeg', nama: 'Cantika', teks: 'Pesan buket rose blush buat sahabat dan hasilnya cantik banget!! Bunganya masih segar waktu sampai. Wrapping-nya rapi dan kelihatan mewah. Bakal langganan disini sihh.' },
-  { foto: 'foto/review-3.jpeg', nama: 'Ayu', teks: 'Buket snack-nya lucu dan tertata rapi. Isinya banyak dan anak saya langsung tersenyum lebar saat menerimanya. Cocok sekali untuk hadiah ulang tahun. Recommended!!' },
-  { foto: 'foto/review-4.jpeg', nama: 'Meira', teks: 'Suka banget sama buket artificial-nya. Dari jauh kelihatan kaya bunga asli karena detail kelopaknya halus dan warnanya soft. Cocok banget buat pajangan karena nggak perlu repot untuk dirawat.' }
+const REVIEWS = [   // 8 momen. foto: foto/review-1.jpeg ... foto/review-8.jpeg. bintang: 1-5
+  { foto: 'foto/review-1.jpeg', nama: 'Zendaya', bintang: 5, teks: 'Buket uangnya cantik banget. Sangat direkomendasikan buat yang masih ragu beli.' },
+  { foto: 'foto/review-2.jpeg', nama: 'Cantika', bintang: 5, teks: 'Pesan buket rose blush buat sahabat dan hasilnya cantik banget!! Bunganya masih segar waktu sampai. Wrapping-nya rapi dan kelihatan mewah. Bakal langganan disini sihh.' },
+  { foto: 'foto/review-3.jpeg', nama: 'Ayu', bintang: 5, teks: 'Buket snack-nya lucu dan tertata rapi. Isinya banyak dan anak saya langsung tersenyum lebar saat menerimanya. Cocok sekali untuk hadiah ulang tahun. Recommended!!' },
+  { foto: 'foto/review-4.jpeg', nama: 'Meira', bintang: 5, teks: 'Suka banget sama buket artificial-nya. Dari jauh kelihatan kaya bunga asli karena detail kelopaknya halus dan warnanya soft. Cocok banget buat pajangan karena nggak perlu repot untuk dirawat.' },
+  { foto: 'foto/review-5.jpeg', nama: 'Nadia', bintang: 5, teks: 'Rapi, cantik, dan datang tepat waktu. Sangat direkomendasikan' },
+  { foto: 'foto/review-6.jpeg', nama: 'Rina', bintang: 5, teks: 'Buketnya bagus banget, harganya bersahabat, seller ramah.' },
+  { foto: 'foto/review-7.jpeg', nama: 'Salsa', bintang: 5, teks: 'Selalu puas belanja disini, hasilnya nggak pernah gagal.' },
+  { foto: 'foto/review-8.jpeg', nama: 'Dewi', bintang: 5, teks: 'Cantik rapi dan bunganya masih segar.' }
+];
+/* TENTANG KITA (Home): 4 foto slide otomatis => foto/tentang-1.jpeg ... foto/tentang-4.jpeg (disarankan 800 x 1000 px, rasio 4:5) */
+const TENTANG_FOTO = [1, 2, 3, 4].map(n => `foto/tentang-${n}.jpeg`);
+const TENTANG_TEKS = [
+  'Sebuket lahir pada 2022 dari satu keyakinan sederhana: setiap buket punya cerita. Kami adalah toko buket bunga di Geger, Madiun, yang merangkai bunga segar, bunga artificial, buket uang, dan buket snack dengan tangan dan hati.',
+  'Dari wisuda, ulang tahun, anniversary, sampai ucapan terima kasih, kami ingin hadiahmu terasa hangat dan personal. Pilih ukuran, warna, dan isi sesukamu, lalu tambahkan kartu ucapan gratis yang kamu tulis sendiri.'
 ];
 const CATEGORIES = [
-  { id: 'fresh', name: 'Fresh Flowers', seoName: 'Buket Bunga Segar (Fresh Flowers)', kw: 'buket bunga segar, buket bunga asli, buket mawar, buket wisuda', desc: 'Bunga segar yang dirangkai hari itu juga.', c: ['#FFB5BD', '#B32F4E'] },
-  { id: 'artificial', name: 'Artificial Flowers', seoName: 'Buket Bunga Artificial', kw: 'buket bunga artificial, buket bunga palsu, bunga satin, buket awet', desc: 'Awet dikenang, cantik selamanya.', c: ['#F4F7CD', '#8D9A2E'] },
-  { id: 'money', name: 'Money Bouquet', seoName: 'Buket Uang (Money Bouquet)', kw: 'buket uang, money bouquet, buket uang wisuda, buket uang ulang tahun', desc: 'Hadiah istimewa dari lembar demi lembar.', c: ['#FFB5BD', '#8D9A2E'] },
-  { id: 'snack', name: 'Snack Bouquet', seoName: 'Buket Snack (Snack Bouquet)', kw: 'buket snack, buket jajan, buket cokelat, snack bouquet', desc: 'Camilan favorit dalam rangkaian manis.', c: ['#F4F7CD', '#B32F4E'] }
+  { id: 'fresh', name: 'Fresh Flowers', seoName: 'Buket Bunga Segar (Fresh Flowers)', kw: 'buket bunga segar, buket bunga asli, buket mawar, buket wisuda', desc: 'Bunga segar yang dirangkai hari itu juga.', c: ['#FFB3C6', '#D93A6A'] },
+  { id: 'artificial', name: 'Artificial Flowers', seoName: 'Buket Bunga Artificial', kw: 'buket bunga artificial, buket bunga palsu, bunga satin, buket awet', desc: 'Awet dikenang, cantik selamanya.', c: ['#FFFFFF', '#D93A6A'] },
+  { id: 'money', name: 'Money Bouquet', seoName: 'Buket Uang (Money Bouquet)', kw: 'buket uang, money bouquet, buket uang wisuda, buket uang ulang tahun', desc: 'Hadiah istimewa dari lembar demi lembar.', c: ['#FFB3C6', '#D93A6A'] },
+  { id: 'snack', name: 'Snack Bouquet', seoName: 'Buket Snack (Snack Bouquet)', kw: 'buket snack, buket jajan, buket cokelat, snack bouquet', desc: 'Camilan favorit dalam rangkaian manis.', c: ['#FFFFFF', '#D93A6A'] }
 ];
-const FLOWER_PAL = { pink: ['#F4A6B0', '#D9606F', '#FBD3D8'], yellow: ['#F7E08A', '#E3B93C', '#FCF0BE'], coral: ['#F59A8B', '#D9553F', '#FAC9BF'] };
+const FLOWER_PAL = { pink: ['#FFB3C6', '#D93A6A', '#FFB3C6'], yellow: ['#FFB3C6', '#D93A6A', '#FFFFFF'], coral: ['#FFB3C6', '#D93A6A', '#FFFFFF'] };
 /* KARTU UCAPAN (gratis): pelanggan memilih 1 dari 3 latar kartu atau "Tanpa kartu" (total 4 pilihan).
    LATAR KARTU = foto JPEG buatanmu. Taruh di folder foto/ dengan nama persis:
    kartu-1.jpeg, kartu-2.jpeg, kartu-3.jpeg  (ukuran 10 x 7 cm, rasio 10 : 7, mis. 1181 x 827 px).
@@ -62,7 +72,7 @@ const CARD_TEMPLATES = [
   { id: 'k2', name: 'Kartu 2', img: 'foto/kartu-2.jpeg' },
   { id: 'k3', name: 'Kartu 3', img: 'foto/kartu-3.jpeg' }
 ];
-const CARD_BG_FALLBACK = 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 148 105"><rect width="148" height="105" fill="#FFEEEE"/></svg>');
+const CARD_BG_FALLBACK = 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 148 105"><rect width="148" height="105" fill="#FFFFFF"/></svg>');
 const cardName = c => { const t = CARD_TEMPLATES[c.t]; return t ? t.name : ''; };
 const TEXT_KEYS = ['text1', 'text2'];                    // 2 teks box yang bisa diisi pelanggan
 const FIELD_LABELS = { text1: 'Teks 1', text2: 'Teks 2', brand: 'Sebuket' };
@@ -74,7 +84,7 @@ const CARD_FONTS = [
   { id: 'source', name: 'Source Sans (modern)', css: "'Source Sans 3','Source Sans Pro',sans-serif" },
   { id: 'vibes', name: 'Great Vibes (tulisan tangan)', css: "'Great Vibes',cursive" }
 ];
-const CARD_COLORS = ['#2b2b2b', '#2d3f94', '#B32F4E', '#D9606F', '#5b6420', '#8D9A2E', '#E3B93C', '#FFFFFF'];
+const CARD_COLORS = ['#D93A6A', '#1C8458', '#F5B82E', '#FFFFFF'];
 const cardFontCss = id => (CARD_FONTS.find(x => x.id === id) || CARD_FONTS[0]).css;
 const okSize = n => typeof n === 'number' && n >= .4 && n <= 3;
 const okColor = c => typeof c === 'string' && /^#[0-9a-fA-F]{6}$/.test(c);
@@ -114,10 +124,10 @@ const art = (a, b, k) => {
   let f = '';
   for (let i = 0; i < 5; i++) {
     const x = 60 + i * 45 + k * 8, y = 90 + (i % 2) * 25;
-    f += `<path d="M${x} ${y}Q${x + (k - 1) * 12} 200 150 250" stroke="#8D9A2E" stroke-width="3" fill="none"/><g transform="translate(${x} ${y})">` +
-      [0, 72, 144, 216, 288].map(r => `<ellipse cy="-16" rx="9" ry="16" fill="${i % 2 ? a : b}" transform="rotate(${r})"/>`).join('') + `<circle r="6" fill="#F4F7CD"/></g>`;
+    f += `<path d="M${x} ${y}Q${x + (k - 1) * 12} 200 150 250" stroke="#1C8458" stroke-width="3" fill="none"/><g transform="translate(${x} ${y})">` +
+      [0, 72, 144, 216, 288].map(r => `<ellipse cy="-16" rx="9" ry="16" fill="${i % 2 ? a : b}" transform="rotate(${r})"/>`).join('') + `<circle r="6" fill="#FFFFFF"/></g>`;
   }
-  return 'data:image/svg+xml,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300"><rect width="300" height="300" fill="${k == 1 ? '#F4F7CD' : '#FFEEEE'}"/>${f}<path d="M105 235L150 300L195 235Z" fill="#fff" opacity=".85"/></svg>`);
+  return 'data:image/svg+xml,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300"><rect width="300" height="300" fill="${'#FFF8F0'}"/>${f}<path d="M105 235L150 300L195 235Z" fill="#fff" opacity=".85"/></svg>`);
 };
 const P = (id, cat, name, colors, flowers, orders, date, est, sizes, ca, cb, desc, foto) => ({
   id, cat, name, colors, flowers, orders, date, est, sizes: sizes.map(([label, price, stock]) => ({ label, price, stock })),
@@ -125,18 +135,18 @@ const P = (id, cat, name, colors, flowers, orders, date, est, sizes, ca, cb, des
   art: [art(ca, cb, 0), art(ca, cb, 1), art(cb, ca, 2)]   // ilustrasi cadangan bila foto belum ada
 });
 const PRODUCTS = [
-  P('f1', 'fresh', 'Rose Blush', ['Pink'], 'Mawar pink', 40, '2026-10-01', '1–2 hari', [['S', 120000, 5], ['M', 180000, 3], ['L', 260000, 0]], '#FFB5BD', '#B32F4E', 'Rangkaian mawar pink lembut dengan daun hijau segar.'),
-  P('f2', 'fresh', 'Tulip Morning', ['Kuning', 'Putih'], 'Tulip', 25, '2026-10-20', '1–2 hari', [['S', 95000, 4], ['M', 150000, 2]], '#F4F7CD', '#8D9A2E', 'Tulip ceria untuk membuka hari yang manis.'),
-  P('f3', 'fresh', 'Peony Dream', ['Pink', 'Putih'], 'Peony', 60, '2026-09-12', '2 hari', [['M', 220000, 2], ['L', 320000, 1]], '#FFB5BD', '#fff', 'Peony mewah dengan nuansa romantis.'),
-  P('a1', 'artificial', 'Everlasting Daisy', ['Putih', 'Kuning'], 'Daisy artifisial', 18, '2026-10-25', '1 hari', [['S', 45000, 10], ['M', 85000, 6]], '#fff', '#F4F7CD', 'Daisy yang awet dan tahan lama.'),
-  P('a2', 'artificial', 'Pink Satin Rose', ['Pink'], 'Mawar satin', 33, '2026-08-30', '1–2 hari', [['S', 65000, 7], ['M', 110000, 4]], '#FFB5BD', '#B32F4E', 'Mawar satin lembut seperti asli.'),
-  P('a3', 'artificial', 'Lavender Whisper', ['Ungu'], 'Lavender artifisial', 12, '2026-10-30', '1 hari', [['S', 40000, 0], ['M', 75000, 0]], '#d8c4f0', '#8D9A2E', 'Lavender kering buatan yang menenangkan.'),
-  P('m1', 'money', 'Golden Wish', ['Merah', 'Kuning'], 'Uang kertas + mawar', 50, '2026-10-10', '2–3 hari', [['S', 150000, 5], ['M', 300000, 3]], '#B32F4E', '#F4F7CD', 'Buket uang untuk selebrasi spesial (nominal sesuai ukuran).'),
-  P('m2', 'money', 'Money Bloom', ['Pink'], 'Uang kertas + bunga', 22, '2026-09-25', '2–3 hari', [['M', 250000, 2], ['L', 500000, 1]], '#FFB5BD', '#8D9A2E', 'Lembaran uang dirangkai seperti bunga mekar.'),
-  P('m3', 'money', 'Mini Cash Rose', ['Merah'], 'Uang kertas', 9, '2026-11-02', '2 hari', [['S', 100000, 4]], '#B32F4E', '#FFB5BD', 'Versi mungil, cocok untuk kado sederhana.'),
-  P('s1', 'snack', 'Sweet Crunch', ['Pink', 'Kuning'], 'Camilan + bunga', 44, '2026-10-05', '1 hari', [['S', 48000, 8], ['M', 90000, 5], ['L', 140000, 2]], '#FFB5BD', '#F4F7CD', 'Aneka snack manis dengan sentuhan bunga.'),
-  P('s2', 'snack', 'Choco Garden', ['Putih', 'Pink'], 'Cokelat + bunga', 36, '2026-10-28', '1–2 hari', [['S', 55000, 6], ['M', 105000, 3]], '#fff', '#B32F4E', 'Cokelat favorit dalam rangkaian cantik.'),
-  P('s3', 'snack', 'Munch Meadow', ['Kuning'], 'Camilan asin', 15, '2026-09-01', '1 hari', [['M', 95000, 0], ['L', 150000, 0]], '#F4F7CD', '#8D9A2E', 'Camilan gurih untuk si pecinta snack.')
+  P('f1', 'fresh', 'Rose Blush', ['Pink'], 'Mawar pink', 40, '2026-10-01', '1–2 hari', [['S', 120000, 5], ['M', 180000, 3], ['L', 260000, 0]], '#FFB3C6', '#D93A6A', 'Rangkaian mawar pink lembut dengan daun hijau segar.'),
+  P('f2', 'fresh', 'Tulip Morning', ['Kuning', 'Putih'], 'Tulip', 25, '2026-10-20', '1–2 hari', [['S', 95000, 4], ['M', 150000, 2]], '#FFFFFF', '#D93A6A', 'Tulip ceria untuk membuka hari yang manis.'),
+  P('f3', 'fresh', 'Peony Dream', ['Pink', 'Putih'], 'Peony', 60, '2026-09-12', '2 hari', [['M', 220000, 2], ['L', 320000, 1]], '#FFB3C6', '#fff', 'Peony mewah dengan nuansa romantis.'),
+  P('a1', 'artificial', 'Everlasting Daisy', ['Putih', 'Kuning'], 'Daisy artifisial', 18, '2026-10-25', '1 hari', [['S', 45000, 10], ['M', 85000, 6]], '#fff', '#FFFFFF', 'Daisy yang awet dan tahan lama.'),
+  P('a2', 'artificial', 'Pink Satin Rose', ['Pink'], 'Mawar satin', 33, '2026-08-30', '1–2 hari', [['S', 65000, 7], ['M', 110000, 4]], '#FFB3C6', '#D93A6A', 'Mawar satin lembut seperti asli.'),
+  P('a3', 'artificial', 'Lavender Whisper', ['Ungu'], 'Lavender artifisial', 12, '2026-10-30', '1 hari', [['S', 40000, 0], ['M', 75000, 0]], '#FFB3C6', '#D93A6A', 'Lavender kering buatan yang menenangkan.'),
+  P('m1', 'money', 'Golden Wish', ['Merah', 'Kuning'], 'Uang kertas + mawar', 50, '2026-10-10', '2–3 hari', [['S', 150000, 5], ['M', 300000, 3]], '#D93A6A', '#FFFFFF', 'Buket uang untuk selebrasi spesial (nominal sesuai ukuran).'),
+  P('m2', 'money', 'Money Bloom', ['Pink'], 'Uang kertas + bunga', 22, '2026-09-25', '2–3 hari', [['M', 250000, 2], ['L', 500000, 1]], '#FFB3C6', '#D93A6A', 'Lembaran uang dirangkai seperti bunga mekar.'),
+  P('m3', 'money', 'Mini Cash Rose', ['Merah'], 'Uang kertas', 9, '2026-11-02', '2 hari', [['S', 100000, 4]], '#D93A6A', '#FFB3C6', 'Versi mungil, cocok untuk kado sederhana.'),
+  P('s1', 'snack', 'Sweet Crunch', ['Pink', 'Kuning'], 'Camilan + bunga', 44, '2026-10-05', '1 hari', [['S', 48000, 8], ['M', 90000, 5], ['L', 140000, 2]], '#FFB3C6', '#FFFFFF', 'Aneka snack manis dengan sentuhan bunga.'),
+  P('s2', 'snack', 'Choco Garden', ['Putih', 'Pink'], 'Cokelat + bunga', 36, '2026-10-28', '1–2 hari', [['S', 55000, 6], ['M', 105000, 3]], '#fff', '#D93A6A', 'Cokelat favorit dalam rangkaian cantik.'),
+  P('s3', 'snack', 'Munch Meadow', ['Kuning'], 'Camilan asin', 15, '2026-09-01', '1 hari', [['M', 95000, 0], ['L', 150000, 0]], '#FFFFFF', '#D93A6A', 'Camilan gurih untuk si pecinta snack.')
 ];
 const FAQ = [
   ['Apakah menerima pesanan buket custom?', 'Iya, Sebuket menerima pesanan buket custom sesuai keinginan pelanggan. Untuk mendiskusikan desain, jenis bunga, warna, isi buket, atau detail lainnya, kamu bisa menghubungi kami melalui WhatsApp yang tersedia di website. Tim Sebuket akan membantu mendiskusikan pesananmu agar sesuai dengan yang kamu inginkan.'],
@@ -144,6 +154,22 @@ const FAQ = [
   ['Berapa biaya pengiriman dan apakah bisa mengambil pesanan sendiri?', 'Kamu bisa memilih pengiriman dengan biaya Rp15.000 atau mengambil pesanan sendiri tanpa biaya pengiriman. Jika memilih pengiriman, alamat wajib diisi saat checkout.'],
   ['Bagaimana cara melihat status dan riwayat pesanan?', 'Klik ikon Cek Pesanan berbentuk paket dengan kaca pembesar pada bagian navigasi. Kamu dapat melihat riwayat pesanan, status pesanan, detail pembayaran, dan bukti pemesanan.'],
 ];
+const FAQ_ICONS = [   // ikon kecil per pertanyaan FAQ (urut sesuai FAQ); sisanya memakai ikon tanda tanya
+  '<rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M5 12v9h14v-9M7.5 8a2.5 2.5 0 010-5C11 3 12 8 12 8s1-5 4.5-5a2.5 2.5 0 010 5"/>',
+  '<rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20M6 15h4"/>',
+  '<path d="M1 6h13v10H1zM14 10h4l3 3v3h-7"/><circle cx="6" cy="18" r="2"/><circle cx="17" cy="18" r="2"/>',
+  '<path d="M21 10V8l-9-5-9 5v8l9 5 3-1.7M3.3 7.5 12 12l8.7-4.5M12 12v9"/><circle cx="18" cy="17" r="2.5"/><path d="m20 19 2 2"/>'
+];
+const faqIcon = i => `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${FAQ_ICONS[i] || '<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 114 2c-.8.6-1.5 1-1.5 2M12 17h.01"/>'}</svg>`;
+const HOWTO = [   // halaman Cara Pesan (/cara-pesan/)
+  ['Pilih buket yang kamu suka', 'Buka Katalog atau pakai kolom pencarian di beranda. Tersedia buket bunga segar, bunga artificial, buket uang, dan buket snack.'],
+  ['Tentukan ukuran dan kartu ucapan', 'Pilih ukuran dan warna yang diinginkan. Kartu ucapan gratis dan tulisannya bisa kamu isi sendiri.'],
+  ['Masukkan ke keranjang atau Beli Langsung', 'Ingin beli beberapa buket sekaligus? Pakai keranjang. Ingin cepat? Pilih Beli Langsung.'],
+  ['Checkout: ambil sendiri atau diantar', 'Ambil sendiri gratis tanpa ongkir. Pengiriman Rp15.000 dan alamat wajib diisi saat checkout.'],
+  ['Pilih pembayaran', 'Transfer bank (BCA, BNI, Mandiri), QRIS, atau tunai saat pengambilan pesanan.'],
+  ['Pantau pesananmu', 'Klik ikon Cek Pesanan (paket dengan kaca pembesar) di navigasi untuk melihat status, detail pembayaran, dan bukti pemesanan.']
+];
+const TENTANG_MAPS = 'https://www.google.com/maps/@-7.674727,111.5395544,86a,75y,207.23h,81.81t/data=!3m7!1e1!3m5!1sJE7eLraEklDno6l9N9Ob9w!2e0!6shttps:%2F%2Fstreetviewpixels-pa.clients6.google.com%2Fv1%2Fthumbnail%3Fcb_client%3Dmaps_sv.tactile%26w%3D900%26h%3D600%26pitch%3D8.189999999999998%26panoid%3DJE7eLraEklDno6l9N9Ob9w%26yaw%3D207.23!7i16384!8i8192?entry=ttu&g_ep=EgoyMDI2MTIwMS4wIKXMDSoASAFQAw%3D%3D';   // tautan alamat di bagian Tentang Kita
 const STEPS = ['Pilih buket yang kamu suka.', 'Tentukan ukuran dan card yang diinginkan.', 'Masukkan ke keranjang atau Beli Langsung.', 'Checkout, pilih pembayaran, lalu pantau di Cek Pesanan.'];
 
 /* ---------- 1b) SEO & GEO ----------
@@ -238,6 +264,11 @@ const SEO = (() => {
       const d = `Jawaban seputar pesan buket di ${C.name} ${C.city}: buket custom, metode pembayaran (transfer, QRIS, tunai), ongkir ${idr(C.shipping)} atau ambil sendiri, dan cara cek status pesanan.`;
       return base('/faq', t, d, [page('/faq', t, d, { '@type': ['WebPage', 'FAQPage'], mainEntity: FAQ.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) }), crumbs([['Beranda', '/'], ['FAQ', '/faq']])]);
     }
+    if (pg === 'cara-pesan') {
+      const t = `Cara Pesan Buket Bunga Online | ${C.name} ${C.city}`;
+      const d = `Panduan pesan buket di ${C.name} ${C.city}: pilih buket, kartu ucapan gratis, checkout, pembayaran (transfer, QRIS, tunai), ambil sendiri atau diantar ${idr(C.shipping)}.`;
+      return base('/cara-pesan', t, d, [page('/cara-pesan', t, d, { '@type': 'WebPage' }), crumbs([['Beranda', '/'], ['Cara Pesan', '/cara-pesan']]), { '@context': 'https://schema.org', '@type': 'HowTo', name: `Cara pesan buket di ${C.name}`, step: HOWTO.map(([n, x], i) => ({ '@type': 'HowToStep', position: i + 1, name: n, text: x })) }]);
+    }
     const priv = { keranjang: 'Keranjang', checkout: 'Checkout', pesanan: 'Cek Pesanan', berhasil: 'Pesanan Berhasil' }[pg];
     if (priv) return base('/' + pg, `${priv} | ${C.name}`, `${priv} – ${C.name}, toko buket bunga ${C.city}.`, [], { robots: 'noindex, follow' });
     return base('/404', `Halaman Tidak Ditemukan | ${C.name}`, `Halaman tidak ditemukan. Lihat katalog buket ${C.name} ${C.city}.`, [], { robots: 'noindex, follow' });
@@ -264,7 +295,7 @@ const filled = v => v && !v.includes('[');
 const ICON = {
   eye: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg>',
   cart: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.7 13.4a2 2 0 0 0 2 1.6h9.7a2 2 0 0 0 2-1.6L23 6H6"/></svg>',
-  flower: '<svg viewBox="0 0 100 100"><g transform="translate(50 50)" fill="#FFB5BD">' + [0, 72, 144, 216, 288].map(r => `<ellipse cy="-20" rx="11" ry="20" transform="rotate(${r})"/>`).join('') + '<circle r="9" fill="#F4F7CD"/></g></svg>'
+  flower: '<svg viewBox="0 0 100 100"><g transform="translate(50 50)" fill="#FFB3C6">' + [0, 72, 144, 216, 288].map(r => `<ellipse cy="-20" rx="11" ry="20" transform="rotate(${r})"/>`).join('') + '<circle r="9" fill="#FFFFFF"/></g></svg>'
 };
 function toast(msg) {
   const t = $('#toast'); t.textContent = msg; t.classList.add('show');
@@ -319,36 +350,122 @@ function productCard(p, home) {
     ${home ? '' : '<span class="btn sm">Lihat Detail</span>'}</div></a>`;
 }
 /* Home */
+const stars = n => `<span class="stars" role="img" aria-label="Bintang ${n} dari 5">${'★'.repeat(n)}<i>${'★'.repeat(5 - n)}</i></span>`;
+const momenCard = r => `<figure class="mo"><div class="ph"><img loading="lazy" src="${r.foto}" data-fb="${art('#FFB3C6', '#D93A6A', 2)}" alt="Foto review ${esc(r.nama)}"></div>${stars(Math.min(5, Math.max(1, r.bintang || 5)))}<figcaption><p>${esc(r.teks)}</p><small>${esc(r.nama)}</small></figcaption></figure>`;
 function pageHome() {
   // urutan acak dibuat sekali per sesi => tidak berubah saat pindah halaman internal
   let order = jget(sessionStorage, 'sebuket_order', null);
   if (!order) { order = PRODUCTS.map(p => p.id).sort(() => Math.random() - .5); jset(sessionStorage, 'sebuket_order', order); }
   const rv = jget(localStorage, 'sebuket_rv', {});
   const rvIds = Object.keys(rv).filter(id => getP(id) && !soldOut(getP(id))).sort((a, b) => rv[b] - rv[a]).slice(0, 3);
-  const rest = order.filter(id => !rvIds.includes(id) && !soldOut(getP(id))).slice(0, Math.max(10 - rvIds.length, 8 - rvIds.length));
-  const a = rest.slice(0, 4), b = rest.slice(4);
-  const grid = a.map(id => productCard(getP(id), true)).join('') +
-    (rvIds.length ? rvIds.map(id => productCard(getP(id), true)).join('') : '') +
-    b.map(id => productCard(getP(id), true)).join('');
-  const faqPrev = FAQ.slice(0, 3).map(f => `<div class="step"><b>?</b><strong>${f[0]}</strong></div>`).join('');
+  const rest = order.filter(id => !rvIds.includes(id) && !soldOut(getP(id)));
+  const grid = [...rvIds, ...rest].slice(0, 8).map(id => productCard(getP(id), true)).join('');
+  const faqPrev = FAQ.slice(0, 3).map((f, i) => `<div class="step"><b class="ic">${faqIcon(i)}</b><strong>${f[0]}</strong></div>`).join('');
   const link = (ok, href, txt) => ok ? `<a href="${href}" target="_blank" rel="noopener">${txt}</a>` : `<a class="off" aria-disabled="true">${txt}</a>`;
-  return `<div class="wrap page">
-  <section class="hero"><video class="hero-video" src="video/hero.mp4" poster="video/hero-poster.jpeg" autoplay muted loop playsinline preload="metadata" aria-label="Video buket bunga Sebuket"></video><div class="hero-in"><span class="script">${CONFIG.tagline}</span><h1>Buket cantik untuk setiap cerita</h1>
-  <p>Kami percaya setiap buket memiliki cerita tersendiri. Sebuket merangkai bunga segar, artifisial, uang, snack, hingga custom untuk menemani wisuda, ulang tahun, dan momen spesialmu. Pilih warna, ukuran, dan budget-mu sendiri dengan mudah langsung melalui website kami.</p></div></section>
-  <section><h2>Pilih Kategori</h2><div class="tiles">${CATEGORIES.map(c => `<a class="tile reveal" href="/katalog/${c.id}/"><span class="tile-ic"><img ${catImg(c)} alt=""></span><span>${c.name}</span></a>`).join('')}</div></section>
-  <section><div class="sec-head"><h2>Pilihan Buket</h2><a href="/katalog/">Lihat Semua</a></div><div class="grid">${grid}</div></section>
-  <section><div class="sec-head"><h2>Momen yang Berarti</h2>${igReady() ? `<a href="${igUrl()}" target="_blank" rel="noopener">Lihat Lebih Banyak</a>` : ''}</div>
-  <div class="revs">${REVIEWS.map(r => `<figure class="rev reveal"><div class="ph"><img loading="lazy" src="${r.foto}" data-fb="${art('#FFB5BD', '#8D9A2E', 2)}" alt="Foto review ${esc(r.nama)}"></div><figcaption><p>${esc(r.teks)}</p><small>${esc(r.nama)}</small></figcaption></figure>`).join('')}</div></section>
-  <section><h2>Cara Pemesanan</h2><div class="steps">${STEPS.map((s, i) => `<div class="step reveal"><b>${i + 1}</b>${s}</div>`).join('')}</div></section>
-  <section><h2>Pertanyaan Populer</h2><div class="steps">${faqPrev}</div><br><a class="btn alt" href="/faq/">Lihat FAQ</a></section>
-  <section class="about" aria-labelledby="aboutH"><h2 id="aboutH">Tentang Sebuket</h2>
-  <p><strong>Sebuket</strong> adalah toko buket bunga (florist) di ${esc(CONFIG.address)}, ${esc(CONFIG.region)}. Kami merangkai buket bunga segar, buket bunga artificial, buket uang, dan buket snack untuk wisuda, ulang tahun, anniversary, lamaran, maupun hadiah tanda terima kasih.</p>
-  <p>Harga buket mulai ${rp(Math.min(...PRODUCTS.flatMap(p => p.sizes.map(z => z.price))))} dengan pilihan ukuran S, M, dan L. Setiap pesanan bisa ditambah kartu ucapan gratis yang teksnya kamu atur sendiri. Pesanan bisa diambil langsung di toko atau dikirim ke wilayah ${esc(CONFIG.areaServed.join(' dan '))} dengan ongkir ${rp(CONFIG.shipping)}. Jam operasional ${esc(CONFIG.hours)}.</p></section></div>
-  <footer><div class="in"><div><span class="logo">Sebuket</span><p>${CONFIG.tagline}</p></div>
+  const wa = t => waReady() ? `https://wa.me/${CONFIG.wa}?text=${encodeURIComponent(t)}` : '/katalog/';
+  const slides = TENTANG_FOTO.map((f, i) => `<img class="sl${i ? '' : ' on'}" ${i ? 'loading="lazy" ' : ''}src="${f}" data-fb="${art('#FFB3C6', '#D93A6A', i % 3)}" alt="Tentang Sebuket – foto ${i + 1}">`).join('');
+  const dots = TENTANG_FOTO.map((_, i) => `<button type="button" class="dot${i ? '' : ' on'}" data-i="${i}" aria-label="Foto ${i + 1}"></button>`).join('');
+  const mom = REVIEWS.map(momenCard).join('');
+  const chips = [['Wisuda', 'wisuda'], ['Bunga Segar', 'segar'], ['Uang', 'uang'], ['Snack', 'snack'], ['Mawar', 'rose'], ['Pink', 'pink']].map(([t, q]) => `<button type="button" data-q="${q}">${t}</button>`).join('');
+  return `<div class="wrap page home home-top">
+  <section class="hero"><video class="hero-video" src="video/hero.mp4" poster="video/hero-poster.jpeg" autoplay muted loop playsinline preload="metadata" aria-label="Video buket bunga Sebuket"></video><div class="hero-in"><span class="eyebrow">Florist · Madiun</span><h1>Buket cantik untuk <em>setiap cerita</em></h1>
+  <p>Kami percaya setiap buket memiliki cerita tersendiri. Sebuket merangkai bunga segar, artifisial, uang, snack, hingga custom untuk menemani wisuda, ulang tahun, dan momen spesialmu.</p>
+  <div class="hero-btns"><a class="btn" href="/katalog/">Lihat Katalog</a><a class="btn alt" href="${wa('Halo Sebuket, saya ingin pesan buket')}" target="_blank" rel="noopener">Pesan via WhatsApp</a></div>
+  <ul class="trust"><li>Bunga dirangkai segar</li><li>Kartu ucapan gratis</li><li>Sejak 2022</li></ul></div></section>
+  <section class="search-sec" aria-label="Cari buket"><form class="hsearch" id="hSearch" role="search"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input type="search" id="hq" placeholder="Cari buket impianmu… (mis. mawar, uang, wisuda)" aria-label="Cari buket" autocomplete="off"><button class="btn" type="submit">Cari</button></form>
+  <div class="qchips"><span>Populer:</span>${chips}</div><div id="hRes" class="hres" hidden aria-live="polite"></div></section>
+  <section id="kategori"><span class="eyebrow">Pilih Gaya</span><h2>Kategori <em>Unggulan</em></h2><div class="tiles">${CATEGORIES.map(c => `<a class="tile reveal" href="/katalog/${c.id}/"><span class="tile-ic"><img ${catImg(c)} alt=""></span><span>${c.name}</span></a>`).join('')}</div></section>
+  <section id="tentang" class="tentang" aria-labelledby="tentangH"><div class="t-box t-slider" id="tSlider" aria-roledescription="carousel" aria-label="Foto Sebuket">${slides}<div class="dots">${dots}</div></div>
+  <div class="t-box t-text"><span class="eyebrow">Kisah Kami</span><h2 id="tentangH">Tentang <em>Kita</em></h2>${TENTANG_TEKS.map(t => `<p>${esc(t)}</p>`).join('')}<p class="t-meta">Since 2022 · <a class="t-addr" href="${esc(TENTANG_MAPS)}" target="_blank" rel="noopener" title="Buka di Google Maps">${esc(CONFIG.address)}, ${esc(CONFIG.region)}</a></p><a class="btn" href="/katalog/">Lihat Katalog</a></div></section>
+  <section id="pilihan"><span class="eyebrow">Kreasi Favorit</span><h2>Pilihan <em>Buket</em></h2><div class="collage">${grid}</div><p class="all"><a href="/katalog/">Lihat semua produk →</a></p></section>
+  <section id="momen"><div class="sec-head"><span class="eyebrow">Cerita Bahagia</span><h2>Momen yang <em>Berarti</em></h2>${igReady() ? `<a href="${igUrl()}" target="_blank" rel="noopener">Lihat Lebih Banyak</a>` : ''}</div></section></div>
+  <div class="momen" id="momenRow" aria-label="Momen yang berarti"><div class="mo-track"><div class="mo-group">${mom}</div><div class="mo-group" aria-hidden="true">${mom}</div></div></div>
+  <div class="wrap home"><section id="cara"><span class="eyebrow">Mudah &amp; Cepat</span><h2>Cara <em>Pemesanan</em></h2><div class="steps">${STEPS.map((s, i) => `<div class="step reveal"><b>${i + 1}</b>${s}</div>`).join('')}</div><p class="all"><a href="/cara-pesan/">Panduan lengkap →</a></p></section>
+  <section id="faq-prev"><span class="eyebrow">Ada Pertanyaan?</span><h2>Pertanyaan <em>Populer</em></h2><div class="steps">${faqPrev}</div><p class="all"><a class="btn alt" href="/faq/">Lihat FAQ</a></p></section>
+<section class="cta"><div class="cta-in"><h2>Ingin buket <em>custom</em>?</h2><p>Ceritakan momen, warna, dan budget-mu. Kami rangkai khusus untukmu.</p><a class="btn sun" href="${wa('Halo Sebuket, saya ingin pesan buket custom')}" target="_blank" rel="noopener">Chat via WhatsApp</a></div></section></div>
+  <footer class="ftr"><div class="in"><div><span class="logo">Sebuket</span><p>${CONFIG.tagline}</p></div>
+  <nav class="f-nav" aria-label="Menu footer"><strong>Menu</strong><a href="/">Home</a><a href="/katalog/">Katalog</a><a href="/cara-pesan/">Cara Pesan</a><a href="/faq/">FAQ</a></nav>
   <div><address style="font-style:normal"><strong>Alamat</strong><br>${filled(CONFIG.address) ? `<a href="${CONFIG.maps}" target="_blank" rel="noopener">${esc(CONFIG.address)}</a>` : link(!!CONFIG.maps, CONFIG.maps, esc(CONFIG.address))}
-  </address><strong>Jam operasional</strong><br>${esc(CONFIG.hours)}</div>
+  </address><strong>Hari buka</strong><br>Setiap Hari<br><strong>Jam operasional</strong><br>${esc(CONFIG.hours)}</div>
   <div><strong>Instagram</strong><br>${link(igReady(), igUrl(), esc(CONFIG.ig))}
-  <br><strong>WhatsApp</strong><br>${link(waReady(), 'https://wa.me/' + CONFIG.wa, esc(CONFIG.wa))}</div></div></footer>`;
+  <br><strong>WhatsApp</strong><br>${link(waReady(), 'https://wa.me/' + CONFIG.wa, esc(CONFIG.wa))}</div></div>
+  <div class="f-bottom">© 2026 Sebuket. All rights reserved. Since 2022</div></footer>`;
+}
+/* Pencarian di Home: cocokkan nama, kategori, warna, bunga, dan deskripsi */
+function searchProducts(q) {
+  const t = q.toLowerCase().split(/\s+/).filter(Boolean); if (!t.length) return [];
+  return PRODUCTS.filter(p => {
+    const c = catOf(p.cat) || {};
+    const hay = [p.name, p.cat, c.name, c.seoName, c.kw, [].concat(p.colors || []).join(' '), [].concat(p.flowers || []).join(' '), p.desc].join(' ').toLowerCase();
+    return t.every(w => hay.includes(w));
+  });
+}
+/* Home: slider Tentang Kita (otomatis) & Momen yang Berarti (berjalan, jeda saat disentuh) */
+let homeTimer = null, petalCv = null, petalRaf = 0, petalOnResize = null;
+/* Hujan bunga: kanvas di BELAKANG semua konten (z-index -1), tidak menutupi tulisan */
+function stopPetals() { cancelAnimationFrame(petalRaf); petalRaf = 0; if (petalCv) { petalCv.remove(); petalCv = null; } if (petalOnResize) removeEventListener('resize', petalOnResize); petalOnResize = null; }
+function startPetals() {
+  if (petalCv || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const cv = petalCv = document.createElement('canvas'); cv.id = 'petals'; cv.setAttribute('aria-hidden', 'true'); document.body.prepend(cv);
+  const ctx = cv.getContext('2d'), dpr = Math.min(devicePixelRatio || 1, 2); let W = 0, H = 0;
+  petalOnResize = () => { W = innerWidth; H = innerHeight; cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); };
+  petalOnResize(); addEventListener('resize', petalOnResize);
+  const COL = ['#D93A6A', '#FF7AA2', '#FFB3C6', '#FFC93C', '#1C8458'];
+  const mk = first => ({ x: Math.random() * W, y: first ? Math.random() * H : -40, s: 9 + Math.random() * 15, v: .5 + Math.random() * .9, ph: Math.random() * 6.28, sw: .4 + Math.random() * .9, r: Math.random() * 6.28, vr: (Math.random() - .5) * .03, c: COL[(Math.random() * COL.length) | 0], f: Math.random() < .5 });
+  const P = Array.from({ length: W < 700 ? 14 : 26 }, () => mk(true));
+  const petal = (s) => { ctx.beginPath(); ctx.ellipse(0, -s * .5, s * .32, s * .55, 0, 0, 6.2832); ctx.fill(); };
+  const loop = () => {
+    petalRaf = requestAnimationFrame(loop); if (document.hidden) return;
+    ctx.clearRect(0, 0, W, H);
+    for (const p of P) {
+      p.y += p.v; p.ph += .018; p.x += Math.sin(p.ph) * p.sw; p.r += p.vr;
+      if (p.y > H + 40) Object.assign(p, mk(false));
+      ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.r); ctx.globalAlpha = .85; ctx.fillStyle = p.c;
+      if (p.f) { for (let k = 0; k < 5; k++) { ctx.rotate(1.2566); petal(p.s); } ctx.fillStyle = '#FFC93C'; if (p.c === '#FFC93C') ctx.fillStyle = '#D93A6A'; ctx.beginPath(); ctx.arc(0, 0, p.s * .16, 0, 6.2832); ctx.fill(); }
+      else { ctx.scale(1, 1.2); petal(p.s); }
+      ctx.restore();
+    }
+  };
+  loop();
+}
+function initHome() {
+  clearInterval(homeTimer); homeTimer = null;
+  const sl = $('#tSlider');
+  if (sl) {
+    const imgs = $$('.sl', sl), dots = $$('.dot', sl); let k = 0, hold = false;
+    const show = i => { k = (i + imgs.length) % imgs.length; imgs.forEach((m, j) => m.classList.toggle('on', j === k)); dots.forEach((d, j) => d.classList.toggle('on', j === k)); };
+    dots.forEach(d => d.onclick = () => show(+d.dataset.i));
+    sl.onmouseenter = () => hold = true; sl.onmouseleave = () => hold = false;
+    homeTimer = setInterval(() => { if (!hold && !document.hidden) show(k + 1); }, 3500);
+  }
+  $$('.tile').forEach(a => a.addEventListener('click', e => {   // ikon bunga goyang dulu, lalu pindah ke katalog
+    if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    e.preventDefault();
+    const ic = $('.tile-ic', a), to = a.getAttribute('href');
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) { go(to); return; }
+    ic.classList.remove('wiggle'); void ic.offsetWidth; ic.classList.add('wiggle');
+    setTimeout(() => go(to), 650);
+  }));
+  const form = $('#hSearch'), box = $('#hRes'), inp = $('#hq');
+  if (form) {
+    const draw = (scroll) => {
+      const q = inp.value.trim(); if (!q) { box.hidden = true; box.innerHTML = ''; return; }
+      const r = searchProducts(q).slice(0, 8);
+      box.hidden = false;
+      box.innerHTML = r.length ? `<p class="hres-h">${r.length} buket untuk “${esc(q)}”</p><div class="collage">${r.map(p => productCard(p, true).replace('card reveal', 'card')).join('')}</div>`
+        : `<p class="hres-h">Belum ada buket untuk “${esc(q)}”. Coba kata lain, atau <a href="/katalog/">lihat semua katalog</a>.</p>`;
+      if (scroll) box.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    };
+    form.onsubmit = e => { e.preventDefault(); draw(true); };
+    inp.oninput = () => draw(false);
+    $$('.qchips button').forEach(b => b.onclick = () => { inp.value = b.dataset.q; draw(true); });
+  }
+  const row = $('#momenRow');
+  if (row) {   // disentuh / ditahan => langsung jeda; lepas => lanjut jalan setelah 2 detik
+    let t; const stop = () => { clearTimeout(t); row.classList.add('hold'); }, go = () => { clearTimeout(t); t = setTimeout(() => row.classList.remove('hold'), 2000); };
+    row.addEventListener('touchstart', stop, { passive: true }); row.addEventListener('touchend', go); row.addEventListener('touchcancel', go);
+    row.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse') stop(); }); row.addEventListener('pointerup', e => { if (e.pointerType !== 'mouse') go(); });
+  }
 }
 /* Katalog utama */
 function pageCatalog() {
@@ -358,6 +475,15 @@ function pageCatalog() {
       return `<a class="card reveal" href="/katalog/${c.id}/" style="text-decoration:none"><div class="ph cat-ph"><img ${catImg(c)} alt="${c.name}"></div>
       <div class="cb"><h3>${c.name}</h3><p>${c.desc}</p><p class="pr">${n} produk →</p></div></a>`;
     }).join('') + '</div></div>';
+}
+/* Halaman Cara Pesan */
+function pageHowTo() {
+  const wa = waReady() ? `https://wa.me/${CONFIG.wa}?text=${encodeURIComponent('Halo Sebuket, saya ingin bertanya cara pesan')}` : '/faq/';
+  return `<div class="wrap page home howto"><span class="eyebrow">Mudah &amp; Cepat</span><h1 class="ht-h">Cara <em>Pemesanan</em></h1>
+  <p class="ht-lead">Pesan buket di ${esc(CONFIG.name)} hanya butuh beberapa langkah. Ikuti panduan berikut.</p>
+  <ol class="ht-steps">${HOWTO.map(([t, d], i) => `<li><b>${i + 1}</b><div><h3>${t}</h3><p>${d}</p></div></li>`).join('')}</ol>
+  <div class="ht-info"><div><strong>Hari buka</strong><p>Setiap Hari<br>${esc(CONFIG.hours)}</p></div><div><strong>Pengiriman</strong><p>${rp(CONFIG.shipping)} atau ambil sendiri (gratis)</p></div><div><strong>Pembayaran</strong><p>Transfer BCA, BNI, Mandiri, QRIS, atau tunai</p></div><div><strong>Kartu ucapan</strong><p>Gratis, tulisannya sesukamu</p></div></div>
+  <div class="ht-btns"><a class="btn" href="/katalog/">Lihat Katalog</a><a class="btn alt" href="${wa}" target="_blank" rel="noopener">Tanya via WhatsApp</a></div></div>`;
 }
 /* Halaman kategori: state (cari/filter/sort) disimpan di sessionStorage per kategori */
 const BUDGETS = { low: [0, 49999], mid: [50000, 100000], high: [100001, Infinity] };
@@ -452,7 +578,7 @@ function pageDetail(id) {
     /* ----- editor kartu: pilih tulisan, pindah (seret / panah), hapus (maks. 1 teks box), font, warna ----- */
     const gcEl = () => $('.gc', g), labelOf = k => FIELD_LABELS[k] || k;
     const markSel = () => $$('.tb', g).forEach(b => b.classList.toggle('sel', b.dataset.tb === S.sel));
-    const hex = c => { const m = String(c).match(/\d+(\.\d+)?/g); return m ? '#' + m.slice(0, 3).map(n => Math.round(+n).toString(16).padStart(2, '0')).join('') : '#2b2b2b'; };
+    const hex = c => { const m = String(c).match(/\d+(\.\d+)?/g); return m ? '#' + m.slice(0, 3).map(n => Math.round(+n).toString(16).padStart(2, '0')).join('') : '#D93A6A'; };
     const edEl = k => $(`.ed[data-f="${k}"]`, g);
     const posOf = k => { const p = S.pos[k]; return p && typeof p.x === 'number' ? p : BOX_DEF[k]; };
     const syncTools = () => {
@@ -463,7 +589,7 @@ function pageDetail(id) {
       $('#ctsel').textContent = !has ? 'Ketuk salah satu tulisan di kartu dulu' : S.sel === 'brand' ? 'Tulisan "Sebuket" hanya bisa digeser' : 'Tulisan terpilih: ' + labelOf(S.sel);
       if (!on) { sf.value = CARD_FONTS[0].id; $('#csz').value = 100; $('#cszv').textContent = '100%'; return; }
       const s0 = S.st[S.sel] || {}; sf.value = s0.font || CARD_FONTS[0].id; const pc = Math.round((okSize(s0.size) ? s0.size : 1) * 100); $('#csz').value = pc; $('#cszv').textContent = pc + '%';
-      const el = edEl(S.sel); sc.value = okColor(s0.color) ? s0.color : (el ? hex(getComputedStyle(el).color) : '#2b2b2b');
+      const el = edEl(S.sel); sc.value = okColor(s0.color) ? s0.color : (el ? hex(getComputedStyle(el).color) : '#D93A6A');
       $$('#ccols button').forEach(b => b.classList.toggle('on', okColor(s0.color) && b.dataset.c.toLowerCase() === s0.color.toLowerCase()));
     };
     const select = k => { if (S.sel === k) return; S.sel = k; markSel(); syncTools(); };
@@ -553,7 +679,7 @@ function pageDetail(id) {
   <div id="ctools" class="ctools" style="display:none"><strong>Gaya Tulisan</strong><span id="ctsel" class="muted"></span>
     <label>Font <select id="cfont">${CARD_FONTS.map(x => `<option value="${x.id}">${x.name}</option>`).join('')}</select></label>
     <label class="szrow">Ukuran tulisan <span class="szctl"><button type="button" id="cszm" aria-label="Perkecil tulisan">−</button><input type="range" id="csz" min="50" max="250" step="5" value="100"><button type="button" id="cszp" aria-label="Perbesar tulisan">+</button><b id="cszv">100%</b></span></label>
-    <div class="cwrow"><span>Warna</span><div id="ccols" class="cswatch">${CARD_COLORS.map(c => `<button type="button" data-c="${c}" style="background:${c}" aria-label="Warna ${c}"></button>`).join('')}</div><input type="color" id="ccol" aria-label="Pilih warna lain" value="#2b2b2b"></div>
+    <div class="cwrow"><span>Warna</span><div id="ccols" class="cswatch">${CARD_COLORS.map(c => `<button type="button" data-c="${c}" style="background:${c}" aria-label="Warna ${c}"></button>`).join('')}</div><input type="color" id="ccol" aria-label="Pilih warna lain" value="#D93A6A"></div>
     <button type="button" class="btn alt sm" id="creset">Kembalikan tulisan ini ke bawaan</button>
     <button type="button" class="btn alt sm" id="crestore" hidden>Kembalikan teks box yang dihapus</button></div>
   <div id="dlwrap" style="display:none"><button class="btn alt sm" id="dlcard" type="button">Unduh Kartu</button></div><br>
@@ -603,7 +729,7 @@ function pageFaq() {
     $$('.faq-item').forEach(i => { i.classList.remove('open'); $('.faq-q', i).setAttribute('aria-expanded', 'false'); });   // hanya satu terbuka
     if (!was) { item.classList.add('open'); q.setAttribute('aria-expanded', 'true'); }
   });
-  return `<div class="wrap page"><h1 class="pg-h">FAQ – Pertanyaan Umum</h1>${FAQ.map(f => `<div class="faq-item"><button class="faq-q" aria-expanded="false">${f[0]}<i>+</i></button><div class="faq-a"><div>${f[1]}</div></div></div>`).join('')}</div>`;
+  return `<div class="wrap page"><h1 class="pg-h">FAQ – Pertanyaan Umum</h1>${FAQ.map(f => `<div class="faq-item"><button class="faq-q" aria-expanded="false"><span class="fq-ic">${faqIcon(FAQ.indexOf(f))}</span><span class="fq-t">${f[0]}</span><i>+</i></button><div class="faq-a"><div>${f[1]}</div></div></div>`).join('')}</div>`;
 }
 
 /* ---------- Recently Viewed: hitung durasi aktif di Detail ---------- */
@@ -673,7 +799,7 @@ async function renderCardImg(card, scale = 1) {   // hasil: gambar JPEG (data UR
     const bg = await loadCardBg(card.t);
     const cv = document.createElement('canvas'); cv.width = outW; cv.height = outH;
     const ctx = cv.getContext('2d'); ctx.scale(k, k);
-    ctx.fillStyle = '#FFEEEE'; ctx.fillRect(0, 0, g.width, g.height);
+    ctx.fillStyle = '#FFFFFF'; ctx.fillRect(0, 0, g.width, g.height);
     if (bg) {   // foto latar: isi penuh kartu (seperti object-fit: cover)
       const s = Math.max(g.width / bg.naturalWidth, g.height / bg.naturalHeight), w = bg.naturalWidth * s, h = bg.naturalHeight * s;
       ctx.drawImage(bg, (g.width - w) / 2, (g.height - h) / 2, w, h);
@@ -723,13 +849,13 @@ function makeVA(m) { let s = m.prefix; while (s.length < 15) s += Math.floor(Mat
 function qrisSVG(seed) {   // gambar dekoratif (acak), BUKAN kode QR yang valid
   let h = 7; for (const c of String(seed)) h = (h * 31 + c.charCodeAt(0)) >>> 0;
   const rnd = () => { h |= 0; h = h + 0x6D2B79F5 | 0; let t = Math.imul(h ^ h >>> 15, 1 | h); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
-  const N = 29, fin = (x, y) => `<rect x="${x}" y="${y}" width="7" height="7" fill="#3b2b2f"/><rect x="${x + 1}" y="${y + 1}" width="5" height="5" fill="#fff"/><rect x="${x + 2}" y="${y + 2}" width="3" height="3" fill="#3b2b2f"/>`;
+  const N = 29, fin = (x, y) => `<rect x="${x}" y="${y}" width="7" height="7" fill="#D93A6A"/><rect x="${x + 1}" y="${y + 1}" width="5" height="5" fill="#fff"/><rect x="${x + 2}" y="${y + 2}" width="3" height="3" fill="#D93A6A"/>`;
   let r = '';
   for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) {
     if ((x < 8 && y < 8) || (x > N - 9 && y < 8) || (x < 8 && y > N - 9) || (x > 10 && x < 18 && y > 10 && y < 18)) continue;
     if (rnd() > .5) r += `<rect x="${x}" y="${y}" width="1" height="1"/>`;
   }
-  return `<svg class="qris" viewBox="-2 -2 33 33" role="img" aria-label="Gambar QRIS dekoratif (simulasi, tidak dapat dipindai)"><rect x="-2" y="-2" width="33" height="33" rx="2" fill="#fff"/><g fill="#3b2b2f">${r}</g>${fin(0, 0)}${fin(N - 7, 0)}${fin(0, N - 7)}<rect x="11" y="11" width="7" height="7" rx="1.5" fill="#B32F4E"/><text x="14.5" y="15.6" text-anchor="middle" font-size="2.6" font-weight="700" fill="#fff" font-family="sans-serif">QRIS</text></svg>`;
+  return `<svg class="qris" viewBox="-2 -2 33 33" role="img" aria-label="Gambar QRIS dekoratif (simulasi, tidak dapat dipindai)"><rect x="-2" y="-2" width="33" height="33" rx="2" fill="#fff"/><g fill="#D93A6A">${r}</g>${fin(0, 0)}${fin(N - 7, 0)}${fin(0, N - 7)}<rect x="11" y="11" width="7" height="7" rx="1.5" fill="#D93A6A"/><text x="14.5" y="15.6" text-anchor="middle" font-size="2.6" font-weight="700" fill="#fff" font-family="sans-serif">QRIS</text></svg>`;
 }
 function payInfoHTML(pay, total, va, seed) {
   const m = PAY_METHODS.find(x => x.id === pay);
@@ -921,7 +1047,7 @@ function pageSuccess(id) {
   const { list, error } = loadOrders(), o = list.find(x => x.id === id);
   if (error || !o) return ordersProblem(error);
   return `<div class="wrap page done-pg"><div class="done" role="status">
-    <svg class="done-ic" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="29" fill="#FFEEEE" stroke="#B32F4E" stroke-width="3"/><path d="M19 33l9 9 17-19" fill="none" stroke="#8D9A2E" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <svg class="done-ic" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="29" fill="#FFFFFF" stroke="#D93A6A" stroke-width="3"/><path d="M19 33l9 9 17-19" fill="none" stroke="#D93A6A" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>
     <h2>Pesanan Berhasil!</h2><p>Pesananmu sudah berhasil dibuat. Nomor pesanan: <b>${esc(o.id)}</b></p>
     <div class="chips"><a class="btn" href="/pesanan/?no=${encodeURIComponent(o.id)}">Lihat Ringkasan Pesanan</a><a class="btn alt" href="/katalog/">Kembali ke Katalog</a></div></div></div>`;
 }
@@ -980,6 +1106,7 @@ function route() {
   else if (pg === 'produk') { html = pageDetail(arg); nav = 'katalog'; found = !!getP(arg); }
   else if (pg === 'keranjang') { html = pageCart(); setTimeout(bindCart); }
   else if (pg === 'faq') html = pageFaq();
+  else if (pg === 'cara-pesan') html = pageHowTo();
   else if (pg === 'checkout') { html = pageCheckout(); nav = 'keranjang'; }
   else if (pg === 'berhasil') { html = pageSuccess(arg); nav = 'pesanan'; }
   else if (pg === 'pesanan') { html = arg ? pageOrder(arg) : pageHistory(); nav = 'pesanan'; }
@@ -987,7 +1114,7 @@ function route() {
   else { html = pageNotFound(); nav = ''; found = false; }
   app.innerHTML = html;
   applySEO(found ? seoFor(pg === 'home' ? '' : pg, arg) : seoFor('404'));
-  if (['katalog', 'produk', 'keranjang', 'faq', 'checkout', 'pesanan'].includes(pg) && $('.wrap', app)) {
+  if (['katalog', 'produk', 'keranjang', 'faq', 'cara-pesan', 'checkout', 'pesanan'].includes(pg) && $('.wrap', app)) {
     $('.wrap', app).insertAdjacentHTML('afterbegin', '<button class="back" id="gback">← Kembali</button>');
     $('#gback').onclick = () => {
       if (pg === 'katalog' && arg) go('/katalog/');                          // kategori -> Katalog
@@ -1003,6 +1130,9 @@ function route() {
   const back = prevHash.startsWith('/produk') && !h.startsWith('/produk');
   scrollTo(0, back ? jget(sessionStorage, 'sebuket_scroll_' + h, 0) : 0);
   prevHash = h; observeReveal();
+  if (typeof initHome === 'function') initHome();
+  // hujan bunga hanya di: Home, Katalog (daftar 4 kategori), Cara Pesan, FAQ
+  (found && (pg === '' || pg === 'home' || (pg === 'katalog' && !arg) || pg === 'cara-pesan' || pg === 'faq') ? startPetals : stopPetals)();
 }
 function pageNotFound() {
   return `<div class="wrap page"><div class="empty"><h1 class="pg-h">Halaman Tidak Ditemukan</h1><p>Maaf, halaman yang kamu cari tidak tersedia. Yuk, lihat koleksi buket Sebuket.</p><br><a class="btn" href="/katalog/">Lihat Katalog</a> <a class="btn alt" href="/">Ke Beranda</a></div></div>`;
@@ -1054,23 +1184,23 @@ const INTRO = {
   title: 'Sebuket', tagline: 'Satu Buket, Satu Cerita',
   about: 'Buket bunga yang dirangkai hangat untuk setiap momen.'
 };
-const ORANGE = '#E8832A';
+const ORANGE = '#FFC93C';
 const ring = (n, f, off = 0) => Array.from({ length: n }, (_, i) => `<g transform="rotate(${off + i * 360 / n} 50 50)">${f}</g>`).join('');
 const PETAL = 'M50 50C33 38 37 9 50 3C63 9 67 38 50 50Z';
 const sym = (id, body) => `<symbol id="fl-${id}" viewBox="0 0 100 100">${body}</symbol>`;
 // Tiap jenis bunga didefinisikan SEKALI sebagai <symbol>, lalu dipakai berulang dengan <use>
 const SYMBOLS = `<defs>
-<radialGradient id="gPk" cx=".5" cy=".9" r=".9"><stop offset="0" stop-color="#B32F4E"/><stop offset=".5" stop-color="#FFB5BD"/><stop offset="1" stop-color="#FFEEEE"/></radialGradient>
-<radialGradient id="gTu" cx=".5" cy=".85" r=".95"><stop offset="0" stop-color="#FFB5BD"/><stop offset=".65" stop-color="#FFB5BD"/><stop offset="1" stop-color="#8D9A2E"/></radialGradient>
-<radialGradient id="gWh" cx=".5" cy=".9" r=".9"><stop offset="0" stop-color="#FFB5BD"/><stop offset=".45" stop-color="#fff"/><stop offset="1" stop-color="#FFEEEE"/></radialGradient></defs>` +
-  sym('lily', ring(6, `<path d="${PETAL}" fill="url(#gPk)" stroke="#B32F4E" stroke-opacity=".35" stroke-width=".6"/><circle cx="47" cy="30" r="1.4" fill="#B32F4E"/><circle cx="53" cy="24" r="1.2" fill="#B32F4E"/><circle cx="50" cy="36" r="1.1" fill="#B32F4E"/><path d="M50 50V33" stroke="#B32F4E" stroke-width=".7"/><circle cx="50" cy="32" r="2" fill="${ORANGE}"/>`) + '<circle cx="50" cy="50" r="4" fill="#F4F7CD"/>') +
-  sym('tulip', ring(5, '<path d="M50 50C34 40 36 16 50 10C64 16 66 40 50 50Z" fill="#FFB5BD" opacity=".8"/>', 36) + ring(5, '<path d="M50 50C30 40 32 12 50 5C68 12 70 40 50 50Z" fill="url(#gTu)" stroke="#B32F4E" stroke-opacity=".3" stroke-width=".6"/>')) +
-  sym('orchid', ring(5, '<ellipse cx="50" cy="27" rx="14" ry="22" fill="url(#gWh)" stroke="#FFB5BD" stroke-width=".8"/><circle cx="46" cy="22" r="1.2" fill="#D4546F"/><circle cx="54" cy="30" r="1.2" fill="#D4546F"/><circle cx="50" cy="15" r="1" fill="#D4546F"/>') + `<circle cx="50" cy="50" r="8" fill="#FFB5BD"/><circle cx="50" cy="50" r="4" fill="#B32F4E"/><circle cx="50" cy="50" r="2" fill="${ORANGE}"/>`) +
-  sym('gerbera', ring(18, '<ellipse cx="50" cy="19" rx="4.6" ry="17" fill="url(#gPk)"/>') + `<circle cx="50" cy="50" r="11" fill="#B32F4E"/><circle cx="50" cy="50" r="7" fill="${ORANGE}"/><circle cx="50" cy="50" r="3" fill="#F4F7CD"/>`) +
-  sym('rose', [[46, '#B32F4E'], [38, '#D4546F'], [30, '#FFB5BD'], [22, '#B32F4E'], [14, '#FFB5BD'], [7, '#B32F4E']].map(([r, c]) => `<circle cx="50" cy="50" r="${r}" fill="${c}" stroke="#FFEEEE" stroke-opacity=".55"/>`).join('') + ring(6, '<path d="M50 8C60 20 60 30 50 34" stroke="#FFEEEE" stroke-opacity=".6" fill="none" stroke-width="1.2"/>')) +
-  sym('peony', ring(8, '<ellipse cx="50" cy="22" rx="17" ry="21" fill="url(#gPk)" stroke="#B32F4E" stroke-opacity=".25" stroke-width=".6"/>') + ring(8, '<ellipse cx="50" cy="32" rx="12" ry="15" fill="#FFB5BD" fill-opacity=".9" stroke="#FFEEEE" stroke-width=".8"/>', 22.5) + '<circle cx="50" cy="50" r="9" fill="#FFEEEE"/><circle cx="50" cy="50" r="4" fill="#B32F4E"/>') +
-  sym('leafA', '<path d="M50 96C18 70 18 30 50 4C82 30 82 70 50 96Z" fill="#8D9A2E"/><path d="M50 92V10" stroke="#F4F7CD" stroke-width="1.5"/>') +
-  sym('leafB', '<path d="M50 96C18 70 18 30 50 4C82 30 82 70 50 96Z" fill="#F4F7CD" stroke="#8D9A2E" stroke-width="1"/><path d="M50 92V10" stroke="#8D9A2E" stroke-width="1.5"/>');
+<radialGradient id="gPk" cx=".5" cy=".9" r=".9"><stop offset="0" stop-color="#D93A6A"/><stop offset=".5" stop-color="#FFB3C6"/><stop offset="1" stop-color="#FFFFFF"/></radialGradient>
+<radialGradient id="gTu" cx=".5" cy=".85" r=".95"><stop offset="0" stop-color="#FFB3C6"/><stop offset=".65" stop-color="#FFB3C6"/><stop offset="1" stop-color="#D93A6A"/></radialGradient>
+<radialGradient id="gWh" cx=".5" cy=".9" r=".9"><stop offset="0" stop-color="#FFB3C6"/><stop offset=".45" stop-color="#fff"/><stop offset="1" stop-color="#FFFFFF"/></radialGradient></defs>` +
+  sym('lily', ring(6, `<path d="${PETAL}" fill="url(#gPk)" stroke="#D93A6A" stroke-opacity=".35" stroke-width=".6"/><circle cx="47" cy="30" r="1.4" fill="#D93A6A"/><circle cx="53" cy="24" r="1.2" fill="#D93A6A"/><circle cx="50" cy="36" r="1.1" fill="#D93A6A"/><path d="M50 50V33" stroke="#D93A6A" stroke-width=".7"/><circle cx="50" cy="32" r="2" fill="${ORANGE}"/>`) + '<circle cx="50" cy="50" r="4" fill="#FFFFFF"/>') +
+  sym('tulip', ring(5, '<path d="M50 50C34 40 36 16 50 10C64 16 66 40 50 50Z" fill="#FFB3C6" opacity=".8"/>', 36) + ring(5, '<path d="M50 50C30 40 32 12 50 5C68 12 70 40 50 50Z" fill="url(#gTu)" stroke="#D93A6A" stroke-opacity=".3" stroke-width=".6"/>')) +
+  sym('orchid', ring(5, '<ellipse cx="50" cy="27" rx="14" ry="22" fill="url(#gWh)" stroke="#FFB3C6" stroke-width=".8"/><circle cx="46" cy="22" r="1.2" fill="#D93A6A"/><circle cx="54" cy="30" r="1.2" fill="#D93A6A"/><circle cx="50" cy="15" r="1" fill="#D93A6A"/>') + `<circle cx="50" cy="50" r="8" fill="#FFB3C6"/><circle cx="50" cy="50" r="4" fill="#D93A6A"/><circle cx="50" cy="50" r="2" fill="${ORANGE}"/>`) +
+  sym('gerbera', ring(18, '<ellipse cx="50" cy="19" rx="4.6" ry="17" fill="url(#gPk)"/>') + `<circle cx="50" cy="50" r="11" fill="#D93A6A"/><circle cx="50" cy="50" r="7" fill="${ORANGE}"/><circle cx="50" cy="50" r="3" fill="#FFFFFF"/>`) +
+  sym('rose', [[46, '#D93A6A'], [38, '#D93A6A'], [30, '#FFB3C6'], [22, '#D93A6A'], [14, '#FFB3C6'], [7, '#D93A6A']].map(([r, c]) => `<circle cx="50" cy="50" r="${r}" fill="${c}" stroke="#FFFFFF" stroke-opacity=".55"/>`).join('') + ring(6, '<path d="M50 8C60 20 60 30 50 34" stroke="#FFFFFF" stroke-opacity=".6" fill="none" stroke-width="1.2"/>')) +
+  sym('peony', ring(8, '<ellipse cx="50" cy="22" rx="17" ry="21" fill="url(#gPk)" stroke="#D93A6A" stroke-opacity=".25" stroke-width=".6"/>') + ring(8, '<ellipse cx="50" cy="32" rx="12" ry="15" fill="#FFB3C6" fill-opacity=".9" stroke="#FFFFFF" stroke-width=".8"/>', 22.5) + '<circle cx="50" cy="50" r="9" fill="#FFFFFF"/><circle cx="50" cy="50" r="4" fill="#D93A6A"/>') +
+  sym('leafA', '<path d="M50 96C18 70 18 30 50 4C82 30 82 70 50 96Z" fill="#1C8458"/><path d="M50 92V10" stroke="#FFFFFF" stroke-width="1.5"/>') +
+  sym('leafB', '<path d="M50 96C18 70 18 30 50 4C82 30 82 70 50 96Z" fill="#FFFFFF" stroke="#1C8458" stroke-width="1"/><path d="M50 92V10" stroke="#1C8458" stroke-width="1.5"/>');
 
 /* Susun bunga: grid berjitter + bunga besar di tepi/sudut + lapisan dasar => tidak ada celah */
 function buildIntro() {

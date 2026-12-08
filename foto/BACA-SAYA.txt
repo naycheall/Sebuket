@@ -39,7 +39,9 @@ Pilihan kategori      -> kategori-fresh.jpeg
                          kategori-money.jpeg
                          kategori-snack.jpeg
 Review pelanggan      -> review-1.jpeg, review-2.jpeg, review-3.jpeg, review-4.jpeg
-Teks dan nama review diubah di script.js pada bagian REVIEWS.
+                         review-5.jpeg, review-6.jpeg, review-7.jpeg, review-8.jpeg   (BARU)
+Teks, nama, dan jumlah bintang review diubah di script.js pada bagian REVIEWS.
+(review 5-8 masih berisi teks contoh, ganti dengan ulasan asli)
 Format .jpg, .png, dan .webp juga otomatis dikenali.
 
 LATAR KARTU UCAPAN (JPEG buatanmu)
@@ -55,3 +57,13 @@ dan tulisan "Sebuket" (hanya bisa digeser, tidak bisa dihapus). Beri ruang koson
 Pilihan kartu total ada 4: Tanpa kartu + Kartu 1-3. Untuk menambah/mengubah nama kartu, edit CARD_TEMPLATES di script.js.
 Catatan: tombol "Unduh Kartu" dan gambar kartu di bukti pesanan butuh website dibuka lewat hosting/server
 (bukan klik dua kali file index.html). Di file lokal, kartu tetap tampil, hanya tidak bisa diunduh sebagai gambar.
+
+FOTO "TENTANG KITA" (Home, slide otomatis, 4 foto)
+--------------------------------------------------
+tentang-1.jpeg, tentang-2.jpeg, tentang-3.jpeg, tentang-4.jpeg
+Ukuran disarankan persegi 1000 x 1000 px (otomatis dipotong menyesuaikan kotak).
+Teks "Tentang Kita" diubah di script.js pada TENTANG_TEKS.
+
+FOTO MOMEN YANG BERARTI (Home, berjalan otomatis, ada bintang)
+--------------------------------------------------------------
+review-1.jpeg sampai review-8.jpeg (total 8), ukuran persegi sekitar 800 x 800 px.

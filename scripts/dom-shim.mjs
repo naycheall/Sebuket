@@ -81,7 +81,7 @@ export function loadSite(root = ROOT) {
   const src = fs.readFileSync(path.join(root, 'script.js'), 'utf8');
   const cut = src.indexOf(ROUTER_MARK);
   if (cut < 0) throw new Error('Penanda "5) ROUTER" tidak ditemukan di script.js');
-  const names = ['CONFIG', 'CATEGORIES', 'PRODUCTS', 'FAQ', 'STEPS', 'REVIEWS', 'SEO',
+  const names = ['CONFIG', 'CATEGORIES', 'PRODUCTS', 'FAQ', 'STEPS', 'HOWTO', 'REVIEWS', 'SEO',
     'pageHome', 'pageCatalog', 'pageCategory', 'pageDetail', 'pageFaq', 'pageNotFound', 'esc', 'rp'];
   // pageNotFound ada SETELAH router; definisikan ulang sederhana bila tidak ada di bagian yang dijalankan
   const tail = `;({${names.map(n => `${n}: typeof ${n} === 'undefined' ? undefined : ${n}`).join(', ')}})`;
