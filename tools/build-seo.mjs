@@ -136,7 +136,7 @@ ${crumbs([['Beranda', '/'], ['Cara Pesan', '/cara-pesan']])}
 <h1 class="pg-h">Cara Pemesanan Buket</h1><ol>${HOWTO.map(([t, d]) => `<li><h2>${esc(t)}</h2><p>${esc(d)}</p></li>`).join('')}</ol><p><a href="/katalog/">Lihat katalog</a></p>`));
 
 // Halaman pribadi (noindex) – agar URL tetap bisa dibuka di hosting statis
-for (const pg of ['keranjang', 'checkout', 'pesanan', 'berhasil']) page(`${pg}/index.html`, SEO.seoFor(pg), body('<p>Memuat…</p>', false));
+for (const pg of ['cari', 'keranjang', 'checkout', 'pesanan', 'berhasil']) page(`${pg}/index.html`, SEO.seoFor(pg), body('<p>Memuat…</p>', false));
 page('404.html', SEO.seoFor('404'), body(`<div class="empty"><h1 class="pg-h">Halaman Tidak Ditemukan</h1><p>Maaf, halaman ini tidak tersedia.</p><br><a class="btn" href="/katalog/">Lihat Katalog</a> <a class="btn alt" href="/">Ke Beranda</a></div>`, false));
 
 /* ---- 4) sitemap.xml ---- */

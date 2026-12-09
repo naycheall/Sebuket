@@ -419,6 +419,8 @@ a.card{display:block;text-decoration:none;color:inherit}
 .qchips{display:flex;flex-wrap:wrap;gap:.5rem;justify-content:center;align-items:center;margin-top:.9rem;font-size:.88rem;color:var(--ink)}
 .qchips button{min-height:34px;padding:0 .9rem;border-radius:99px;border:1.5px solid var(--pink);background:#fff;color:var(--ink);font:600 .85rem 'Source Sans 3',sans-serif;cursor:pointer;transition:.2s}
 .qchips button:hover{background:var(--rasp);border-color:var(--rasp);color:#fff}
+.qchips button.on{background:var(--rasp);border-color:var(--rasp);color:#fff}
+#list{clear:both}.qchips+#list{margin-top:1.4rem}
 .hres{margin-top:1.6rem}.hres-h{text-align:center;font-weight:700;margin-bottom:1rem}.hres-h a{color:var(--rasp)}
 /* kategori */
 .tile{text-transform:none;letter-spacing:.02em;font-size:1.02rem;color:var(--ink)}

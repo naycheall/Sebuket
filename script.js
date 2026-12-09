@@ -42,9 +42,9 @@ const CONFIG = {
    - alamat, jam : opsional. Kosongkan bila belum ada, baris itu tidak ditampilkan */
 const CABANG = [
   { id: 'utama', nama: 'Toko Utama', alamat: CONFIG.address, jam: CONFIG.hours, maps: CONFIG.maps, foto: 'foto/cabang-1.jpeg' },
-  { id: 'kedua', nama: 'Cabang Kedua', alamat: 'Jl. Antasari, Desa Mantren, Kec. Karangrejo, Kab. Magetan', jam: '08.00 - 17.00', maps: 'https://maps.app.goo.gl/PYpehLhBzuysFJs5A', foto: 'foto/cabang-2.jpeg' },
-  { id: 'ketiga', nama: 'Cabang Ketiga', alamat: 'Jl. Bromo, Kel. Maospati, Kec. Maospati, Kab. Magetan', jam: '08.00 - 17.00', maps: 'https://maps.app.goo.gl/R2WCQH78LiZrtFQdA?g_st=awb', foto: 'foto/cabang-3.jpeg' },
-  { id: 'keempat', nama: 'Cabang Keempat', alamat: 'Jl. Raya Pingkuk, Dukuh Sanan, Kec. Bendo, Kab. Magetan', jam: '08.00 - 17.00', maps: 'https://maps.app.goo.gl/AW75X5r24svaTFTr8', foto: 'foto/cabang-4.jpeg' }
+  { id: 'kedua', nama: 'Cabang Pertama', alamat: 'Jl. Antasari, Desa Mantren, Kec. Karangrejo, Kab. Magetan', jam: '08.00 - 17.00', maps: 'https://maps.app.goo.gl/PYpehLhBzuysFJs5A', foto: 'foto/cabang-2.jpeg' },
+  { id: 'ketiga', nama: 'Cabang Kedua', alamat: 'Jl. Bromo, Kel. Maospati, Kec. Maospati, Kab. Magetan', jam: '08.00 - 17.00', maps: 'https://maps.app.goo.gl/R2WCQH78LiZrtFQdA?g_st=awb', foto: 'foto/cabang-3.jpeg' },
+  { id: 'keempat', nama: 'Cabang Ketiga', alamat: 'Jl. Raya Pingkuk, Dukuh Sanan, Kec. Bendo, Kab. Magetan', jam: '08.00 - 17.00', maps: 'https://maps.app.goo.gl/AW75X5r24svaTFTr8', foto: 'foto/cabang-4.jpeg' }
 ];
 const MARQUEE_TEXT = 'Sebuket ~ Satu Buket Satu Cerita';   // kalimat teks berjalan (ubah di sini & di index.html)
 /* REVIEW PELANGGAN: ganti foto, nama, dan teks review di sini (tambah/hapus baris sesuai kebutuhan) */
@@ -148,9 +148,9 @@ const PRODUCTS = [
   P('f1', 'fresh', 'Rose Blush', ['Pink'], 'Mawar pink', 40, '2026-10-01', '1–2 hari', [['S', 120000, 5], ['M', 180000, 3], ['L', 260000, 0]], '#FFB3C6', '#D93A6A', 'Rangkaian mawar pink lembut dengan daun hijau segar.'),
   P('f2', 'fresh', 'Tulip Morning', ['Kuning', 'Putih'], 'Tulip', 25, '2026-10-20', '1–2 hari', [['S', 95000, 4], ['M', 150000, 2]], '#FFFFFF', '#D93A6A', 'Tulip ceria untuk membuka hari yang manis.'),
   P('f3', 'fresh', 'Peony Dream', ['Pink', 'Putih'], 'Peony', 60, '2026-09-12', '2 hari', [['M', 220000, 2], ['L', 320000, 1]], '#FFB3C6', '#fff', 'Peony mewah dengan nuansa romantis.'),
-  P('a1', 'artificial', 'Everlasting Daisy', ['Putih', 'Kuning'], 'Daisy artifisial', 18, '2026-10-25', '1 hari', [['S', 45000, 10], ['M', 85000, 6]], '#fff', '#FFFFFF', 'Daisy yang awet dan tahan lama.'),
+  P('a1', 'artificial', 'Everlasting Daisy', ['Putih', 'Kuning'], 'Daisy artificial', 18, '2026-10-25', '1 hari', [['S', 45000, 10], ['M', 85000, 6]], '#fff', '#FFFFFF', 'Daisy yang awet dan tahan lama.'),
   P('a2', 'artificial', 'Pink Satin Rose', ['Pink'], 'Mawar satin', 33, '2026-08-30', '1–2 hari', [['S', 65000, 7], ['M', 110000, 4]], '#FFB3C6', '#D93A6A', 'Mawar satin lembut seperti asli.'),
-  P('a3', 'artificial', 'Lavender Whisper', ['Ungu'], 'Lavender artifisial', 12, '2026-10-30', '1 hari', [['S', 40000, 0], ['M', 75000, 0]], '#FFB3C6', '#D93A6A', 'Lavender kering buatan yang menenangkan.'),
+  P('a3', 'artificial', 'Lavender Whisper', ['Ungu'], 'Lavender artificial', 12, '2026-10-30', '1 hari', [['S', 40000, 0], ['M', 75000, 0]], '#FFB3C6', '#D93A6A', 'Lavender kering buatan yang menenangkan.'),
   P('m1', 'money', 'Golden Wish', ['Merah', 'Kuning'], 'Uang kertas + mawar', 50, '2026-10-10', '2–3 hari', [['S', 150000, 5], ['M', 300000, 3]], '#D93A6A', '#FFFFFF', 'Buket uang untuk selebrasi spesial (nominal sesuai ukuran).'),
   P('m2', 'money', 'Money Bloom', ['Pink'], 'Uang kertas + bunga', 22, '2026-09-25', '2–3 hari', [['M', 250000, 2], ['L', 500000, 1]], '#FFB3C6', '#D93A6A', 'Lembaran uang dirangkai seperti bunga mekar.'),
   P('m3', 'money', 'Mini Cash Rose', ['Merah'], 'Uang kertas', 9, '2026-11-02', '2 hari', [['S', 100000, 4]], '#D93A6A', '#FFB3C6', 'Versi mungil, cocok untuk kado sederhana.'),
@@ -285,6 +285,7 @@ const SEO = (() => {
     }
     const priv = { keranjang: 'Keranjang', checkout: 'Checkout', pesanan: 'Cek Pesanan', berhasil: 'Pesanan Berhasil' }[pg];
     if (priv) return base('/' + pg, `${priv} | ${C.name}`, `${priv} – ${C.name}, toko buket bunga ${C.city}.`, [], { robots: 'noindex, follow' });
+    if (pg === 'cari') return base('/cari', `Cari Buket | ${C.name}`, `Cari buket di ${C.name} ${C.city}.`, [], { robots: 'noindex, follow' });
     return base('/404', `Halaman Tidak Ditemukan | ${C.name}`, `Halaman tidak ditemukan. Lihat katalog buket ${C.name} ${C.city}.`, [], { robots: 'noindex, follow' });
   }
   return { seoFor, business, website, idr, abs, url: U, site: S };
@@ -388,17 +389,16 @@ function pageHome() {
   const slides = TENTANG_FOTO.map((f, i) => `<img class="sl${i ? '' : ' on'}" ${i ? 'loading="lazy" ' : ''}src="${f}" data-fb="${art('#FFB3C6', '#D93A6A', i % 3)}" alt="Tentang Sebuket – foto ${i + 1}" draggable="false">`).join('');
   const dots = TENTANG_FOTO.map((_, i) => `<button type="button" class="dot${i ? '' : ' on'}" data-i="${i}" aria-label="Foto ${i + 1}"></button>`).join('');
   const mom = REVIEWS.map(momenCard).join('');
-  const chips = [['Wisuda', 'wisuda'], ['Bunga Segar', 'segar'], ['Uang', 'uang'], ['Snack', 'snack'], ['Mawar', 'rose'], ['Pink', 'pink']].map(([t, q]) => `<button type="button" data-q="${q}">${t}</button>`).join('');
   return `<div class="wrap page home home-top">
   <section class="hero"><video class="hero-video" src="video/hero.mp4" poster="video/hero-poster.jpeg" autoplay muted loop playsinline preload="metadata" aria-label="Video buket bunga Sebuket"></video><div class="hero-in"><span class="eyebrow">Florist · Madiun</span><h1>Buket cantik untuk <em>setiap cerita</em></h1>
-  <p>Kami percaya setiap buket memiliki cerita tersendiri. Sebuket merangkai bunga segar, artifisial, uang, snack, hingga custom untuk menemani wisuda, ulang tahun, dan momen spesialmu.</p>
+  <p>Kami percaya setiap buket memiliki cerita tersendiri. Sebuket merangkai bunga segar, artificial, uang, snack, hingga custom untuk menemani wisuda, ulang tahun, dan momen spesialmu.</p>
   <div class="hero-btns"><a class="btn" href="/katalog/">Lihat Katalog</a><a class="btn alt" href="${wa('Halo Sebuket, saya ingin pesan buket')}" target="_blank" rel="noopener">Pesan via WhatsApp</a></div>
   <ul class="trust"><li>Bunga dirangkai segar</li><li>Kartu ucapan gratis</li><li>Sejak 2022</li></ul></div></section>
   <section class="search-sec" aria-label="Cari buket"><form class="hsearch" id="hSearch" role="search"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input type="search" id="hq" placeholder="Cari buket impianmu… (mis. mawar, uang, wisuda)" aria-label="Cari buket" autocomplete="off"><button class="btn" type="submit">Cari</button></form>
-  <div class="qchips"><span>Populer:</span>${chips}</div><div id="hRes" class="hres" hidden aria-live="polite"></div></section>
+  ${qChips()}</section>
   <section id="kategori"><span class="eyebrow">Pilih Gaya</span><h2>Kategori <em>Unggulan</em></h2><div class="tiles">${CATEGORIES.map(c => `<a class="tile reveal" href="/katalog/${c.id}/"><span class="tile-ic"><img ${catImg(c)} alt=""></span><span>${c.name}</span></a>`).join('')}</div></section>
   <section id="tentang" class="tentang" aria-labelledby="tentangH"><div class="t-box t-slider" id="tSlider" aria-roledescription="carousel" aria-label="Foto Sebuket (geser untuk melihat foto lain)">${slides}<div class="dots">${dots}</div></div>
-  <div class="t-box t-text"><span class="eyebrow">Kisah Kami</span><h2 id="tentangH">Tentang <em>Kita</em></h2>${TENTANG_TEKS.map(t => `<p>${esc(t)}</p>`).join('')}<p class="t-meta">Since 2022 · <a class="t-addr" href="${esc(cabangMap(CABANG[0]))}" target="_blank" rel="noopener">Toko Utama</a> · <a class="t-addr" href="/cabang/">+${CABANG.length - 1} cabang lainnya</a></p><a class="btn" href="/katalog/">Lihat Katalog</a></div></section>
+  <div class="t-box t-text"><span class="eyebrow">Kisah Kami</span><h2 id="tentangH">Tentang <em>Kita</em></h2>${TENTANG_TEKS.map(t => `<p>${esc(t)}</p>`).join('')}<p class="t-meta">Since 2022 · <a class="t-addr" href="${esc(cabangMap(CABANG[0]))}" target="_blank" rel="noopener">Toko Utama</a> · <a class="t-addr" href="/cabang/">+${CABANG.length - 1} cabang lainnya</a></p></div></section>
   <section id="pilihan"><span class="eyebrow">Kreasi Favorit</span><h2>Pilihan <em>Buket</em></h2><div class="collage">${grid}</div><p class="all"><a href="/katalog/">Lihat semua produk →</a></p></section>
   <section id="momen"><div class="sec-head"><span class="eyebrow">Cerita Bahagia</span><h2>Momen yang <em>Berarti</em></h2>${igReady() ? `<a href="${igUrl()}" target="_blank" rel="noopener">Lihat Lebih Banyak</a>` : ''}</div></section></div>
   <div class="momen" id="momenRow" aria-label="Momen yang berarti"><div class="mo-track"><div class="mo-group">${mom}</div><div class="mo-group" aria-hidden="true">${mom}</div><div class="mo-group" aria-hidden="true">${mom}</div></div></div>
@@ -485,19 +485,11 @@ function initHome() {
     ic.classList.remove('wiggle'); void ic.offsetWidth; ic.classList.add('wiggle');
     setTimeout(() => go(to), 650);
   }));
-  const form = $('#hSearch'), box = $('#hRes'), inp = $('#hq');
-  if (form) {
-    const draw = (scroll) => {
-      const q = inp.value.trim(); if (!q) { box.hidden = true; box.innerHTML = ''; return; }
-      const r = searchProducts(q).slice(0, 8);
-      box.hidden = false;
-      box.innerHTML = r.length ? `<p class="hres-h">${r.length} buket untuk “${esc(q)}”</p><div class="collage">${r.map(p => productCard(p, true).replace('card reveal', 'card')).join('')}</div>`
-        : `<p class="hres-h">Belum ada buket untuk “${esc(q)}”. Coba kata lain, atau <a href="/katalog/">lihat semua katalog</a>.</p>`;
-      if (scroll) box.scrollIntoView({ behavior: 'smooth', block: 'center' });
-    };
-    form.onsubmit = e => { e.preventDefault(); draw(true); };
-    inp.oninput = () => draw(false);
-    $$('.qchips button').forEach(b => b.onclick = () => { inp.value = b.dataset.q; draw(true); });
+  const form = $('#hSearch');
+  if (form) {   // cari / pilih kata populer => pindah ke halaman Cari
+    const cari = q => { jset(sessionStorage, 'sebuket_f_cari', {}); go('/cari/' + (q ? '?q=' + encodeURIComponent(q) : '')); };
+    form.onsubmit = e => { e.preventDefault(); cari($('#hq').value.trim()); };
+    $$('.search-sec .qchips button').forEach(b => b.onclick = () => cari(b.dataset.q));
   }
   const row = $('#momenRow'), grp0 = row && $('.mo-group', row);
   if (row && grp0) {
@@ -576,19 +568,31 @@ function pageCabang() {
   <div class="cbc-list">${CABANG.map(card).join('')}</div></div>`;
 }
 /* Halaman kategori: state (cari/filter/sort) disimpan di sessionStorage per kategori */
+const POPULER = [['Wisuda', 'wisuda'], ['Bunga Segar', 'segar'], ['Uang', 'uang'], ['Snack', 'snack'], ['Mawar', 'rose'], ['Pink', 'pink']];
+function qChips(aktif = '') {
+  return `<div class="qchips"><span>Populer:</span>${POPULER.map(([t, q]) => { const on = q === aktif.toLowerCase(); return `<button type="button" data-q="${q}" class="${on ? 'on' : ''}" aria-pressed="${on}">${t}</button>`; }).join('')}</div>`;
+}
 const BUDGETS = { low: [0, 49999], mid: [50000, 100000], high: [100001, Infinity] };
 function pageCategory(catId) {
-  const cat = catOf(catId);
-  if (!cat) return `<div class="wrap page empty"><h2>Kategori tidak ditemukan</h2><a class="btn" href="/katalog/">Ke Katalog</a></div>`;
-  const key = 'sebuket_f_' + catId;
+  const cari = catId === null, cat = cari ? null : catOf(catId);
+  if (!cari && !cat) return `<div class="wrap page empty"><h2>Kategori tidak ditemukan</h2><a class="btn" href="/katalog/">Ke Katalog</a></div>`;
+  const key = 'sebuket_f_' + (cari ? 'cari' : catId);
   const st = Object.assign({ q: '', budget: '', colors: [], sort: 'new', open: false }, jget(sessionStorage, key, {}));
-  const all = PRODUCTS.filter(p => p.cat === catId);
+  if (cari) st.q = new URLSearchParams(location.search).get('q') || '';
+  const all = cari ? PRODUCTS : PRODUCTS.filter(p => p.cat === catId);
+  const cocok = cari ? new Set() : null;
   const colors = [...new Set(all.flatMap(p => p.colors))];
   setTimeout(() => {
     const list = $('#list'), panel = $('#panel');
     function draw() {
       jset(sessionStorage, key, st);
-      let r = all.filter(p => (!st.q || matchQuery(p, st.q)) &&
+      if (cari) {
+        history.replaceState(null, '', '/cari/' + (st.q ? '?q=' + encodeURIComponent(st.q) : ''));
+        prevHash = '/cari' + location.search;
+        cocok.clear(); searchProducts(st.q).forEach(p => cocok.add(p));
+        $$('.qchips button').forEach(b => { const on = b.dataset.q === st.q.toLowerCase(); b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
+      }
+      let r = all.filter(p => (!st.q || (cari && cocok.has(p)) || matchQuery(p, st.q)) &&
         (!st.budget || (minPrice(p) >= BUDGETS[st.budget][0] && minPrice(p) <= BUDGETS[st.budget][1])) &&
         (!st.colors.length || p.colors.some(c => st.colors.includes(c))));
       const s = { new: (a, b) => b.date.localeCompare(a.date), low: (a, b) => minPrice(a) - minPrice(b), high: (a, b) => minPrice(b) - minPrice(a), pop: (a, b) => b.orders - a.orders }[st.sort];
@@ -612,10 +616,11 @@ function pageCategory(catId) {
       st.open = false; panel.classList.remove('open'); draw(); toast('Filter diterapkan');
     };
     $('#reset').onclick = reset; $('#rbtn').onclick = reset;
+    if (cari) $$('.qchips button').forEach(b => b.onclick = () => { st.q = $('#q').value = b.dataset.q; draw(); });
     $('#sort').onchange = e => { st.sort = e.target.value; draw(); };
     draw();
   });
-  return `<div class="wrap page"><h1 class="pg-h">${esc(cat.seoName || cat.name)}</h1><p>${cat.desc}</p>
+  return `<div class="wrap page"><h1 class="pg-h">${cari ? 'Cari Buket' : esc(cat.seoName || cat.name)}</h1><p>${cari ? 'Temukan buket impianmu.' : cat.desc}</p>
   <div class="bar"><form id="sform"><input type="search" id="q" placeholder="Cari buket..." value="${esc(st.q)}" aria-label="Cari"><button class="btn" type="submit">Cari</button></form>
   <button class="btn alt" id="fbtn" type="button">Filter</button>
   <select id="sort" aria-label="Urutkan">${[['new', 'Terbaru'], ['low', 'Harga terendah'], ['high', 'Harga tertinggi'], ['pop', 'Terpopuler']].map(o => `<option value="${o[0]}" ${st.sort === o[0] ? 'selected' : ''}>${o[1]}</option>`).join('')}</select>
@@ -624,8 +629,9 @@ function pageCategory(catId) {
   ${[['low', 'Di bawah Rp50.000'], ['mid', 'Rp50.000–Rp100.000'], ['high', 'Di atas Rp100.000']].map(b => `<label><input type="radio" name="bud" value="${b[0]}" ${st.budget === b[0] ? 'checked' : ''}> ${b[1]}</label>`).join('')}</fieldset>
   <fieldset><legend>Warna</legend>${colors.map(c => `<label><input type="checkbox" name="col" value="${c}" ${st.colors.includes(c) ? 'checked' : ''}> ${c}</label>`).join('')}</fieldset>
   <button class="btn" id="apply" type="button">Terapkan</button> <button class="btn alt" id="reset" type="button">Reset</button></div>
+  ${cari ? qChips(st.q) : ''}
   <div class="grid" id="list"></div>
-  <p style="margin-top:1.2rem">Kategori lain: ${CATEGORIES.filter(c => c.id !== catId).map(c => `<a href="/katalog/${c.id}/" style="color:var(--rasp);font-weight:700">${c.name}</a>`).join(' · ')}</p></div>`;
+  <p style="margin-top:1.2rem">${cari ? 'Kategori' : 'Kategori lain'}: ${CATEGORIES.filter(c => c.id !== catId).map(c => `<a href="/katalog/${c.id}/" style="color:var(--rasp);font-weight:700">${c.name}</a>`).join(' · ')}</p></div>`;
 }
 /* Galeri produk: geser kiri/kanan (sentuh di HP, tarik mouse di laptop), tidak jalan otomatis */
 function initGaleri() {
@@ -1219,6 +1225,7 @@ function route() {
   app.onclick = null;
   let html, nav = pg, found = true;
   if (pg === 'katalog') { html = arg ? pageCategory(arg) : pageCatalog(); found = !arg || !!catOf(arg); }
+  else if (pg === 'cari') { html = pageCategory(null); nav = 'katalog'; }
   else if (pg === 'produk') { html = pageDetail(arg); nav = 'katalog'; found = !!getP(arg); }
   else if (pg === 'keranjang') { html = pageCart(); setTimeout(bindCart); }
   else if (pg === 'faq') html = pageFaq();
@@ -1231,7 +1238,7 @@ function route() {
   else { html = pageNotFound(); nav = ''; found = false; }
   app.innerHTML = html;
   applySEO(found ? seoFor(pg === 'home' ? '' : pg, arg) : seoFor('404'));
-  if (['katalog', 'produk', 'keranjang', 'faq', 'cara-pesan', 'cabang', 'checkout', 'pesanan'].includes(pg) && $('.wrap', app)) {
+  if (['cari', 'katalog', 'produk', 'keranjang', 'faq', 'cara-pesan', 'cabang', 'checkout', 'pesanan'].includes(pg) && $('.wrap', app)) {
     $('.wrap', app).insertAdjacentHTML('afterbegin', '<button class="back" id="gback">← Kembali</button>');
     $('#gback').onclick = () => {
       if (pg === 'katalog' && arg) go('/katalog/');                          // kategori -> Katalog
